@@ -1,2 +1,2 @@
 * text=auto eol=lf
-packages/test-reviewer/dist/** linguist-generated=true
+packages/*/dist/** linguist-generated=true
