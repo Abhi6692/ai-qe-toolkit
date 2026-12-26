@@ -6,7 +6,12 @@
 
 **AI-assisted testing tools for quality engineers, in one Claude Code plugin.** Every tool also runs from the command line and in CI, so you can use it without Claude.
 
-## First tool: AI Test Reviewer
+| Tool | What it does | In Claude Code |
+|---|---|---|
+| [AI Test Reviewer](#ai-test-reviewer) | Finds tests that pass but would miss a real bug | `/ai-qe-toolkit:review-tests` |
+| [Bug Report Writer](#bug-report-writer) | Turns a Playwright trace into a bug report, with secrets hidden | `/ai-qe-toolkit:write-bug` |
+
+## AI Test Reviewer
 
 AI writes tests quickly. Many of them pass, reach full coverage and would still miss a real bug. This tool finds them.
 
@@ -70,7 +75,7 @@ In GitHub Actions, findings appear as notes on the pull request:
     fail-on: none   # report only; use "error" to block the merge
 ```
 
-## What it finds
+## What the reviewer finds
 
 **Tests that cannot catch much**
 
@@ -106,7 +111,7 @@ Runs your project's StrykerJS, which plants small bugs in the code, and lists th
 
 It works with Vitest, Jest, Playwright, Mocha/Chai, Cypress and `node:assert` in JavaScript and TypeScript. To silence one finding, write `// qe-ignore rule-name` on the line above.
 
-## How accurate is it?
+## How accurate is the reviewer?
 
 I ran it on four open-source applications it had not been tuned on: Actual Budget, Outline, Immich and Mattermost Desktop. That is 1,509 test files and 17,478 tests, with 260 errors and warnings. In a random sample of 40:
 
@@ -120,7 +125,7 @@ Seven of the nine wrong ones had one cause: Vitest's `expect.element` syntax, wh
 
 So treat a finding as a question, not a verdict. In Claude Code, the skill asks Claude to read each test and drop findings that don't hold up. That step has not been measured yet.
 
-## How it works
+## How the reviewer works
 
 ```mermaid
 flowchart LR
@@ -136,7 +141,47 @@ flowchart LR
 
 The checker is plain code with no AI in it: same input, same result. Claude comes in afterwards, to judge the findings and propose stronger tests.
 
-## Limits
+## Bug Report Writer
+
+A test fails at 2 AM. Someone has to open the trace, work out the steps, copy the API response and write it up. This does the first draft in a second.
+
+```bash
+node ai-qe-toolkit/packages/bug-writer/dist/cli.mjs test-results --out bug-reports
+```
+
+You get one Markdown file and one screenshot per failed test. This is real output from the demo in `examples/shop-e2e`, shortened:
+
+> **POST /api/orders returns 500 after clicking the "Place order" button**
+>
+> **Steps to reproduce**
+> 1. Open http://localhost:4310/
+> 2. Enter "asha@example.com" in the "Email" field
+> 3. Enter [hidden] in the "Password" field
+> 4. Click the "Sign in" button
+> 5. Enter "011001" in the "Pincode" field
+> 6. Click the "Place order" button
+>
+> **Expected:** The status message shows text matching /Order .+ placed/.
+>
+> **Actual:** The status message stays empty. POST /api/orders returned 500.
+>
+> Sent: `{"pincode":"011001"}` · Received: `{"error":"Cannot read properties of undefined (reading \"zone\")"}`
+
+It also adds a curl command, browser errors and the environment. If the failure looks like a broken test or a server that was down, it says so at the top. It leaves severity, build and "does it happen every time?" for you, because a trace can't know them.
+
+**Secrets.** A Playwright trace stores typed passwords and login tokens in plain text, so take care who you send a `trace.zip` to. The report hides passwords, one-time codes, card numbers, tokens, cookies and API keys, wherever they appear. It works by field name and by pattern, so it can miss a secret with an unusual name. **Screenshots are not cleaned.** Look at both before you share them.
+
+**Tested on** traces from Playwright 1.40, 1.50, 1.58 and 1.66, and on 22 different cases: wrong values, timeouts, covered and disabled buttons, script errors, API-only tests, embedded pages and more. All of those ran in Chromium, against small demo apps. Tell me if a trace from a real project comes out wrong.
+
+You need traces switched on in `playwright.config`:
+
+```ts
+use: { trace: 'retain-on-failure' }
+```
+
+Try it: `npx playwright install chromium`, then `npm run demo:bugs`.
+
+## Limits of the reviewer
 
 - JavaScript and TypeScript only. Java and Python are not supported.
 - It reads one file at a time. If a custom helper from another file does the asserting, it may report `no-assertion`. Helpers named `assert…`, `expect…`, `verify…` or `check…` are recognised.
@@ -147,7 +192,7 @@ The checker is plain code with no AI in it: same input, same result. Claude come
 ## Roadmap
 
 - [x] **v0.1** AI Test Reviewer
-- [ ] **v0.2** Bug Report Writer: a Playwright trace in, a clear bug report out
+- [x] **v0.2** Bug Report Writer
 - [ ] **v0.3** CI failure triage with a published accuracy score, from [ai-ci-triage-bot](https://github.com/Abhi6692/ai-ci-triage-bot)
 - [ ] **v0.4** [story-to-tests](https://github.com/Abhi6692/story-to-tests), [api-test-agent](https://github.com/Abhi6692/api-test-agent) and [llm-eval-harness](https://github.com/Abhi6692/llm-eval-harness)
 
@@ -155,10 +200,11 @@ The checker is plain code with no AI in it: same input, same result. Claude come
 
 ```bash
 npm install
-npm test                 # the reviewer's own tests
+npm test                 # tests for both tools
 npm run demo             # review the weak demo suite
 npm run demo:mutation    # mutation scores for both suites
-npm run build            # rebuild packages/test-reviewer/dist (commit the result)
+npm run demo:bugs        # failing Playwright tests, then a bug report for each
+npm run build            # rebuild packages/*/dist (commit the result)
 ```
 
-MIT © Abhishek Sarkar. The bundled CLI includes [@babel/parser](https://github.com/babel/babel) (MIT).
+MIT © Abhishek Sarkar. The bundled tools include [@babel/parser](https://github.com/babel/babel) and [fflate](https://github.com/101arrowz/fflate) (both MIT).
