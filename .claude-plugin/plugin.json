@@ -1,11 +1,11 @@
 {
   "name": "ai-qe-toolkit",
   "displayName": "AI QE Toolkit",
-  "version": "0.2.0",
-  "description": "AI-assisted testing tools for quality engineers: review AI-written tests for bugs they would miss, and turn a Playwright trace into a bug report with secrets hidden.",
+  "version": "0.3.0",
+  "description": "AI-assisted testing tools for quality engineers: review AI-written tests for bugs they would miss, turn a Playwright trace into a bug report with secrets hidden, and sort a failed CI run into app, test and environment problems.",
   "author": { "name": "Abhishek Sarkar", "url": "https://github.com/Abhi6692" },
   "homepage": "https://github.com/Abhi6692/ai-qe-toolkit",
   "repository": "https://github.com/Abhi6692/ai-qe-toolkit",
   "license": "MIT",
-  "keywords": ["testing", "qa", "sdet", "test-review", "mutation-testing", "bug-report", "playwright", "vitest", "jest"]
+  "keywords": ["testing", "qa", "sdet", "test-review", "mutation-testing", "bug-report", "ci", "flaky-tests", "playwright", "vitest", "jest"]
 }
