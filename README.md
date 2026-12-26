@@ -10,6 +10,7 @@
 |---|---|---|
 | [AI Test Reviewer](#ai-test-reviewer) | Finds tests that pass but would miss a real bug | `/ai-qe-toolkit:review-tests` |
 | [Bug Report Writer](#bug-report-writer) | Turns a Playwright trace into a bug report, with secrets hidden | `/ai-qe-toolkit:write-bug` |
+| [CI Failure Triage](#ci-failure-triage) | Sorts a red build into app, test and environment problems | `/ai-qe-toolkit:triage-ci` |
 
 ## AI Test Reviewer
 
@@ -181,6 +182,68 @@ use: { trace: 'retain-on-failure' }
 
 Try it: `npx playwright install chromium`, then `npm run demo:bugs`.
 
+## CI Failure Triage
+
+A red build with 40 failed tests rarely has 40 causes. This groups them and says where to look first.
+
+```bash
+node ai-qe-toolkit/packages/ci-triage/dist/cli.mjs test-results --base main
+```
+
+This is real output from the sample build in `examples/ci-report`, shortened:
+
+```text
+7 of 9 tests failed, for 3 likely reasons
+
+1. App (1 test)
+   The app changed and this part of the test did not
+   > Expected "₹225", received "₹240"
+
+2. Test (1 test)
+   This change edited the test at tests/shop.spec.ts:28
+   > Test timeout of 8000ms exceeded. waiting for getByRole('button', { name: 'Save to wishlist' })
+
+3. Environment (5 tests)
+   Nothing answered at the address the tests call
+   > connect ECONNREFUSED 127.0.0.1:4999
+```
+
+It reads JUnit XML, which most test runners can write. With `--base`, it also checks which lines the change touched. No AI and no API key: Claude comes in through the skill, to check each group against the code.
+
+In GitHub Actions, the result goes on the job page:
+
+```yaml
+- uses: actions/checkout@v5
+  with:
+    fetch-depth: 0
+# run your tests with a JUnit reporter here
+- if: failure()
+  uses: Abhi6692/ai-qe-toolkit/packages/ci-triage@main
+  with:
+    reports: test-results
+    base: origin/main
+```
+
+### How accurate is the triage?
+
+I broke eight open-source projects on purpose, 206 times, so the true cause of each failure is known. None of them was used to write the rules.
+
+| | Right | Wrong | Not sure |
+|---|---|---|---|
+| My older [ai-ci-triage-bot](https://github.com/Abhi6692/ai-ci-triage-bot), rules only | 69 | 71 | 66 |
+| This tool, test report only | 70 | 7 | 129 |
+| This tool, with `--base` | **193** | **5** | 8 |
+
+"Not sure" is on purpose. When a test expects 225 and gets 240, the report alone can't say which side is wrong. The older bot guessed.
+
+**Expect lower numbers on your own project.** Each case has a single cause, and real pull requests are messier. [How it was measured, and what it doesn't show](packages/ci-triage/accuracy/README.md). Run it yourself with `npm run accuracy`.
+
+### Limits of the triage
+
+- If the build fails before the tests start, there is no report to read.
+- A test that breaks because the app changed on purpose shows up as "App". The tool can't know what you intended.
+- It hides passwords and tokens it recognises, but logs can hold others. Look before you share.
+
 ## Limits of the reviewer
 
 - JavaScript and TypeScript only. Java and Python are not supported.
@@ -193,18 +256,20 @@ Try it: `npx playwright install chromium`, then `npm run demo:bugs`.
 
 - [x] **v0.1** AI Test Reviewer
 - [x] **v0.2** Bug Report Writer
-- [ ] **v0.3** CI failure triage with a published accuracy score, from [ai-ci-triage-bot](https://github.com/Abhi6692/ai-ci-triage-bot)
+- [x] **v0.3** CI Failure Triage, with a published accuracy score
 - [ ] **v0.4** [story-to-tests](https://github.com/Abhi6692/story-to-tests), [api-test-agent](https://github.com/Abhi6692/api-test-agent) and [llm-eval-harness](https://github.com/Abhi6692/llm-eval-harness)
 
 ## Development
 
 ```bash
 npm install
-npm test                 # tests for both tools
+npm test                 # tests for all three tools
 npm run demo             # review the weak demo suite
 npm run demo:mutation    # mutation scores for both suites
 npm run demo:bugs        # failing Playwright tests, then a bug report for each
+npm run demo:triage      # triage the sample failed build
+npm run accuracy         # how often the triage is right
 npm run build            # rebuild packages/*/dist (commit the result)
 ```
 
-MIT © Abhishek Sarkar. The bundled tools include [@babel/parser](https://github.com/babel/babel) and [fflate](https://github.com/101arrowz/fflate) (both MIT).
+MIT © Abhishek Sarkar. The bundled tools include [@babel/parser](https://github.com/babel/babel), [fflate](https://github.com/101arrowz/fflate) and [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) (all MIT).

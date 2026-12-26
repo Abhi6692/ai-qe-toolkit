@@ -1,6 +1,6 @@
 {
   "name": "ai-qe-toolkit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "AI-assisted testing tools for quality engineers, as one Claude Code plugin. Every tool also runs from the command line.",
   "type": "module",
@@ -9,13 +9,15 @@
     "examples/*"
   ],
   "scripts": {
-    "build": "npm run build -w packages/test-reviewer -w packages/bug-writer",
-    "typecheck": "npm run typecheck -w packages/test-reviewer -w packages/bug-writer",
-    "test": "npm test -w packages/test-reviewer -w packages/bug-writer",
+    "build": "npm run build -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage",
+    "typecheck": "npm run typecheck -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage",
+    "test": "npm test -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage",
     "demo": "node packages/test-reviewer/dist/cli.mjs examples/shop/tests/ai-written --fail-on none",
     "demo:mutation": "npm run mutation -w examples/shop",
     "demo:tests": "npm test -w examples/shop",
-    "demo:bugs": "npm run demo -w examples/shop-e2e"
+    "demo:bugs": "npm run demo -w examples/shop-e2e",
+    "demo:triage": "node packages/ci-triage/dist/cli.mjs examples/ci-report/report.xml --diff examples/ci-report/change.diff",
+    "accuracy": "node packages/ci-triage/accuracy/score.mjs"
   },
   "author": "Abhishek Sarkar",
   "license": "MIT",
