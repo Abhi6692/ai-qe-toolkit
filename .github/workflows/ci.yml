@@ -12,6 +12,7 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -25,7 +26,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: Check that the committed bundle is up to date
-        run: git diff --exit-code -- packages/test-reviewer/dist
+        run: git -c core.fileMode=false diff --exit-code -- packages/test-reviewer/dist
       - run: npm test
       - run: npm run demo:tests
 
