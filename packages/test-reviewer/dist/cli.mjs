@@ -9884,7 +9884,12 @@ function runStryker(cwd, configFile) {
     if (dirname(dir) === dir) throw new Error("StrykerJS is not installed in this project. See https://stryker-mutator.io/docs/stryker-js/getting-started/");
     dir = dirname(dir);
   }
-  let started = Date.now(), args = [bin, "run", ...configFile ? [configFile] : [], "--reporters", "json"], run = spawnSync(process.execPath, args, { cwd, stdio: ["ignore", 2, 2] }), report = join(cwd, "reports/mutation/mutation.json");
+  let started = Date.now(), args = [bin, "run", ...configFile ? [configFile] : [], "--reporters", "json"], run = spawnSync(process.execPath, args, {
+    cwd,
+    stdio: ["ignore", 2, 2],
+    // Otherwise every planted bug adds its own test summary to the GitHub job page.
+    env: { ...process.env, GITHUB_STEP_SUMMARY: "" }
+  }), report = join(cwd, "reports/mutation/mutation.json");
   if (!existsSync(report) || statSync(report).mtimeMs < started - 1e3)
     throw new Error(`StrykerJS wrote no report to ${report} (exit code ${run.status})`);
   return report;
