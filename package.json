@@ -1,0 +1,19 @@
+{
+  "name": "ai-qe-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-assisted testing tools for quality engineers, as one Claude Code plugin. Every tool also runs from the command line.",
+  "type": "module",
+  "workspaces": ["packages/*", "examples/*"],
+  "scripts": {
+    "build": "npm run build -w packages/test-reviewer",
+    "typecheck": "npm run typecheck -w packages/test-reviewer",
+    "test": "npm test -w packages/test-reviewer",
+    "demo": "node packages/test-reviewer/dist/cli.mjs examples/shop/tests/ai-written --fail-on none",
+    "demo:mutation": "npm run mutation -w examples/shop",
+    "demo:tests": "npm test -w examples/shop"
+  },
+  "author": "Abhishek Sarkar",
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
