@@ -1,0 +1,28 @@
+name: CI Failure Triage
+description: Groups failed tests by cause and says where to look first, on the job page.
+branding: { icon: search, color: orange }
+inputs:
+  reports:
+    description: JUnit XML files or folders, one per line.
+    required: true
+  base:
+    description: Git ref to compare with. Needs a full checkout (fetch-depth 0). Settles most "not sure" answers.
+    default: ''
+  fail-on:
+    description: none, app or any. The default only reports.
+    default: none
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        REPORTS: ${{ inputs.reports }}
+        BASE: ${{ inputs.base }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        CLI: ${{ github.action_path }}/dist/cli.mjs
+      run: |
+        args=(--summary "$GITHUB_STEP_SUMMARY" --fail-on "$FAIL_ON")
+        if [ -n "$BASE" ]; then args+=("--base=$BASE"); fi
+        paths=()
+        while IFS= read -r p; do if [ -n "$p" ]; then paths+=("$p"); fi; done <<< "$REPORTS"
+        node "$CLI" "${args[@]}" -- "${paths[@]}"
