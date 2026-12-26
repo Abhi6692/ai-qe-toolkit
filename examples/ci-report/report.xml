@@ -1,0 +1,235 @@
+<testsuites id="" name="" tests="9" failures="1" skipped="0" errors="6" time="10.332612">
+<testsuite name="payments.spec.ts" timestamp="2026-12-26T15:34:44.412Z" hostname="" tests="5" failures="0" skipped="0" time="0.097" errors="5">
+<testcase name="pays by card" classname="payments.spec.ts" time="0.021">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/payments-pays-by-card/error-context.md]]
+]]>
+</system-out>
+<error message="apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999" type="Error">
+<![CDATA[  payments.spec.ts:6:3 › pays by card ──────────────────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999
+    Call log:
+      - → POST http://localhost:4999/pay
+        - user-agent: Playwright/1.66.1 (x64; ubuntu 24.04) node/22.24
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 30
+
+
+       5 | for (const method of ['card', 'UPI', 'net banking', 'wallet', 'cash on delivery']) {
+       6 |   test(`pays by ${method}`, async ({ request }) => {
+    >  7 |     const res = await request.post(`${SANDBOX}/pay`, { data: { method, amount: 225 } });
+         |                               ^
+       8 |     expect(res.status()).toBe(201);
+       9 |   });
+      10 | }
+        at /work/tests/payments.spec.ts:7:31
+
+    Error Context: ../test-results/payments-pays-by-card/error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="pays by UPI" classname="payments.spec.ts" time="0.018">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/payments-pays-by-UPI/error-context.md]]
+]]>
+</system-out>
+<error message="apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999" type="Error">
+<![CDATA[  payments.spec.ts:6:3 › pays by UPI ───────────────────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999
+    Call log:
+      - → POST http://localhost:4999/pay
+        - user-agent: Playwright/1.66.1 (x64; ubuntu 24.04) node/22.24
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 29
+
+
+       5 | for (const method of ['card', 'UPI', 'net banking', 'wallet', 'cash on delivery']) {
+       6 |   test(`pays by ${method}`, async ({ request }) => {
+    >  7 |     const res = await request.post(`${SANDBOX}/pay`, { data: { method, amount: 225 } });
+         |                               ^
+       8 |     expect(res.status()).toBe(201);
+       9 |   });
+      10 | }
+        at /work/tests/payments.spec.ts:7:31
+
+    Error Context: ../test-results/payments-pays-by-UPI/error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="pays by net banking" classname="payments.spec.ts" time="0.019">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/payments-pays-by-net-banking/error-context.md]]
+]]>
+</system-out>
+<error message="apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999" type="Error">
+<![CDATA[  payments.spec.ts:6:3 › pays by net banking ───────────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999
+    Call log:
+      - → POST http://localhost:4999/pay
+        - user-agent: Playwright/1.66.1 (x64; ubuntu 24.04) node/22.24
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 37
+
+
+       5 | for (const method of ['card', 'UPI', 'net banking', 'wallet', 'cash on delivery']) {
+       6 |   test(`pays by ${method}`, async ({ request }) => {
+    >  7 |     const res = await request.post(`${SANDBOX}/pay`, { data: { method, amount: 225 } });
+         |                               ^
+       8 |     expect(res.status()).toBe(201);
+       9 |   });
+      10 | }
+        at /work/tests/payments.spec.ts:7:31
+
+    Error Context: ../test-results/payments-pays-by-net-banking/error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="pays by wallet" classname="payments.spec.ts" time="0.018">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/payments-pays-by-wallet/error-context.md]]
+]]>
+</system-out>
+<error message="apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999" type="Error">
+<![CDATA[  payments.spec.ts:6:3 › pays by wallet ────────────────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999
+    Call log:
+      - → POST http://localhost:4999/pay
+        - user-agent: Playwright/1.66.1 (x64; ubuntu 24.04) node/22.24
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 32
+
+
+       5 | for (const method of ['card', 'UPI', 'net banking', 'wallet', 'cash on delivery']) {
+       6 |   test(`pays by ${method}`, async ({ request }) => {
+    >  7 |     const res = await request.post(`${SANDBOX}/pay`, { data: { method, amount: 225 } });
+         |                               ^
+       8 |     expect(res.status()).toBe(201);
+       9 |   });
+      10 | }
+        at /work/tests/payments.spec.ts:7:31
+
+    Error Context: ../test-results/payments-pays-by-wallet/error-context.md
+]]>
+</error>
+</testcase>
+<testcase name="pays by cash on delivery" classname="payments.spec.ts" time="0.021">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/payments-pays-by-cash-on-delivery/error-context.md]]
+]]>
+</system-out>
+<error message="apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999" type="Error">
+<![CDATA[  payments.spec.ts:6:3 › pays by cash on delivery ──────────────────────────────────────────────────
+
+    Error: apiRequestContext.post: connect ECONNREFUSED 127.0.0.1:4999
+    Call log:
+      - → POST http://localhost:4999/pay
+        - user-agent: Playwright/1.66.1 (x64; ubuntu 24.04) node/22.24
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 42
+
+
+       5 | for (const method of ['card', 'UPI', 'net banking', 'wallet', 'cash on delivery']) {
+       6 |   test(`pays by ${method}`, async ({ request }) => {
+    >  7 |     const res = await request.post(`${SANDBOX}/pay`, { data: { method, amount: 225 } });
+         |                               ^
+       8 |     expect(res.status()).toBe(201);
+       9 |   });
+      10 | }
+        at /work/tests/payments.spec.ts:7:31
+
+    Error Context: ../test-results/payments-pays-by-cash-on-delivery/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="shop.spec.ts" timestamp="2026-12-26T15:34:44.412Z" hostname="" tests="4" failures="1" skipped="0" time="11.149" errors="1">
+<testcase name="cart › shows the subtotal" classname="shop.spec.ts" time="0.471">
+</testcase>
+<testcase name="cart › SAVE10 takes 10% off the total" classname="shop.spec.ts" time="2.383">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/shop-cart-SAVE10-takes-10-off-the-total/error-context.md]]
+]]>
+</system-out>
+<failure message="expect(locator).toHaveText(expected) failed" type="expect.toHaveText">
+<![CDATA[  shop.spec.ts:15:3 › cart › SAVE10 takes 10% off the total ────────────────────────────────────────
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('total')
+    Expected: "₹225"
+    Received: "₹240"
+    Timeout:  2000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('total') with timeout 2000ms
+      - waiting for getByTestId('total')
+        21 × locator resolved to <strong data-testid="total">₹240</strong>
+           - unexpected value "₹240"
+
+
+      16 |     await page.getByLabel('Coupon').fill('SAVE10');
+      17 |     await page.getByRole('button', { name: 'Apply coupon' }).click();
+    > 18 |     await expect(page.getByTestId('total')).toHaveText('₹225');
+         |                                             ^
+      19 |   });
+      20 |
+      21 |   test('places an order', async ({ page }) => {
+        at /work/tests/shop.spec.ts:18:45
+
+    Error Context: ../test-results/shop-cart-SAVE10-takes-10-off-the-total/error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="cart › places an order" classname="shop.spec.ts" time="0.26">
+</testcase>
+<testcase name="cart › saves the cart for later" classname="shop.spec.ts" time="8.035">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../work/test-results/shop-cart-saves-the-cart-for-later/error-context.md]]
+]]>
+</system-out>
+<error message="Test timeout of 8000ms exceeded." type="Error">
+<![CDATA[  shop.spec.ts:27:3 › cart › saves the cart for later ──────────────────────────────────────────────
+
+    Test timeout of 8000ms exceeded.
+
+    Error: locator.click: Test timeout of 8000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Save to wishlist' })
+
+
+      26 |
+      27 |   test('saves the cart for later', async ({ page }) => {
+    > 28 |     await page.getByRole('button', { name: 'Save to wishlist' }).click();
+         |                                                                  ^
+      29 |     await expect(page.getByRole('status')).toHaveText('Saved');
+      30 |   });
+      31 | });
+        at /work/tests/shop.spec.ts:28:66
+
+    Error Context: ../test-results/shop-cart-saves-the-cart-for-later/error-context.md
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>
