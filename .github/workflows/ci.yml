@@ -51,7 +51,11 @@ jobs:
         with:
           reports: examples/ci-report/report.xml
       - name: Check that the published accuracy still holds
-        run: npm run accuracy -- --check
+        run: |
+          npm run accuracy -- --check
+          npm run accuracy:limits -- --check
+      - name: Check that the sample test cases cover the sample story
+        run: node packages/story-tests/dist/cli.mjs check examples/stories/password-reset.md examples/stories/password-reset.cases.json --strict
 
   bug-reports:
     needs: test
