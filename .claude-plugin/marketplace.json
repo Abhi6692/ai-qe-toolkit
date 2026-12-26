@@ -1,0 +1,13 @@
+{
+  "name": "ai-qe-toolkit",
+  "owner": { "name": "Abhishek Sarkar", "url": "https://github.com/Abhi6692" },
+  "description": "AI-assisted testing tools for quality engineers",
+  "plugins": [
+    {
+      "name": "ai-qe-toolkit",
+      "source": "./",
+      "description": "Review AI-written tests for weak assertions, hidden failures and bugs they would miss.",
+      "category": "testing"
+    }
+  ]
+}
