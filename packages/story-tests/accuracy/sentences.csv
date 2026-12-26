@@ -1,0 +1,175 @@
+source,service,field,min,max,text
+azure,iothub,batchFrequencyInSeconds,60,720,Value should be between 60 and 720 seconds.
+azure,cost-management,and,2,,Must have at least 2 items.
+azure,cost-management,grouping,,2,Query can have up to 2 group by clauses.
+azure,cost-management,grouping,,2,Report can have up to 2 group by clauses.
+azure,cost-management,aggregation,,2,Report can have up to 2 aggregation clauses.
+azure,cost-management,aggregation,,2,The key of each item in the dictionary is the alias for the aggregated column. forecast can have up to 2 aggregation clauses.
+azure,cost-management,aggregation,,2,Query can have up to 2 aggregation clauses.
+azure,storagesync,inProgressLargeFilePercentComplete,0,100,Percent complete (0-100) of large file currently in progress
+azure,eventgrid,parameters,3,50,Event subscription names must be between 3 and 50 characters in length and use alphanumeric letters only.
+azure,compute,placementPreference,0,10,Placement preference from 0 to 10 (inclusive).
+azure,compute,count,1,100,Allowed values must be in the range of 1 to 100 (inclusive).
+azure,ai,percentCompleted,0,100,Operation progress (0-100).
+azure,ai,channels,,2,"When set to 2, `reference_source` must be `client` and `input_audio_format` must be `pcm16`."
+azure,ai,temperature,0,2,"What sampling temperature to use, between 0 and 2."
+azure,ai,top_p,,,So 0.1 means only the tokens comprising the top 10% probability mass are considered.
+azure,ai,indexes,,1,There can be a maximum of 1 index resource attached to the agent.
+azure,ai,search_configurations,,1,There can be a maximum of 1 search configuration resource attached to the tool.
+azure,ai,file_ids,,20,There can be a maximum of 20 files associated with the tool.
+azure,ai,max_num_results,1,50,This number should be between 1 and 50 inclusive.
+azure,ai,vector_store_ids,,1,There can be a maximum of 1 vector store attached to the agent.
+azure,ai,score,0,1,All values must be a floating point number between 0 and 1.
+azure,ai,connections,,1,There can be a maximum of 1 connection resource attached to the tool.
+azure,ai,parameters,60,86400,Supported range from 60 seconds up to 86400 seconds.
+azure,ai,parameters,60,86400,Range is 60 to 86400 seconds.
+azure,ai,parameters,,64,"Valid character is letter in lower case or digit or '-' or '_', maximum length is 64."
+azure,ai,maxNumOfCandidatesReturned,1,1000,"The valid range is [1, 1000]."
+azure,ai,faceIds,1,10,"The valid number of faceIds is between [1, 10]."
+azure,ai,maxNumOfCandidatesReturned,1,100,The range of maxNumOfCandidatesReturned is between 1 and 100.
+azure,ai,confidenceThreshold,0,1,"Customized identification confidence threshold, in the range of [0, 1]."
+azure,ai,parameters,1,1000,"The number of items to list, ranging in [1, 1000]."
+azure,ai,confidence,,1,"Range between [0,1]."
+azure,ai,value,0,1,A number indicating level of blurriness ranging from 0 to 1.
+azure,ai,name,,128,"User defined name, maximum length is 128."
+azure,ai,smile,,1,"Smile intensity, a number between [0,1]."
+azure,ai,moustache,0,1,A number ranging from 0 to 1 indicating a level of confidence associated with a property.
+azure,ai,confidence,0,1,"A score, in the range of 0 to 1 (inclusive), representing the confidence that this description is accurate."
+azure,ai,confidence,0,1,"A score, in the range of 0 to 1 (inclusive), representing the confidence that this detection was accurate."
+azure,ai,confidence,0,1,"A score, in the range of 0 to 1 (inclusive), representing the confidence that this entity was observed."
+azure,networkcloud,networkAttachmentName,,15,"If specified, the network attachment name has a maximum length of 15 characters and must be unique to this virtual machine."
+azure,servicebus,messageRetentionInDays,1,7,"Number of days to retain the events for this Event Hub, value should be 1 to 7 days"
+azure,servicebus,partitionCount,1,32,"Number of partitions created for the Event Hub, allowed values are from 1 to 32 partitions."
+azure,servicebus,intervalInSeconds,60,900,"The time window allows you to set the frequency with which the capture to Azure Blobs will happen, value should between 60 to 900 seconds"
+azure,servicebus,sizeLimitInBytes,10485760,524288000,"The size window defines the amount of data built up in your Event Hub before an capture operation, value should be between 10485760 and 524288000 bytes"
+azure,powerbidedicated,parameters,3,63,"It must be a minimum of 3 characters, and a maximum of 63."
+azure,powerbidedicated,parameters,3,63,"It must be at least 3 characters in length, and no more than 63."
+azure,powerbidedicated,ResourceGroupNameParameter,1,90,"This name must be at least 1 character in length, and no more than 90."
+azure,databox,parameters,3,24,The name of the job Resource within the specified resource group. job names must be between 3 and 24 characters in length and use any alphanumeric and underscore only
+azure,servicefabric,maxPercentUnhealthyNodes,,,"For example, to allow 10% of nodes to be unhealthy, this value would be 10."
+azure,servicefabric,maxPercentUnhealthyApplications,,,"For example, to allow 10% of applications to be unhealthy, this value would be 10."
+azure,servicefabric,vmInstanceCount,,,"VMInstanceCount should be 1 to n, where n indicates the number of VM instances corresponding to this nodeType."
+azure,servicefabric,MaxConcurrentFaults,,,The recommendation is to start with a value of 2 or 3 and to exercise caution while moving up.
+azure,servicefabric,Hour,0,23,Value must be between 0 and 23 inclusive.
+azure,servicefabric,Minute,0,59,Value must be between 0 to 59 inclusive.
+azure,discovery,parameters,0,2500,Number of log lines to return (0-2500).
+azure,connectedcache,cacheNumber,1,20,Valid cache numbers are 1 - 20
+azure,management,criticality,0,4,Valid values range from 0 through 4.
+azure,policyinsights,@odata.count,1,1,OData entity count; represents the number of summaries returned; always set to 1.
+azure,web,retentionInMb,25,100,Value can range between 25 and 100.
+azure,web,priority,1,1000,Priority of the endpoint (1-1000).
+azure,web,weight,1,1000,Weight of the endpoint (1-1000).
+azure,storagemover,hour,0,24,Allowed values range from 0 (start of the selected day) to 24 (end of the selected day).
+azure,cdn,httpPort,1,65535,Must be between 1 and 65535.
+azure,cdn,priority,1,5,Higher priorities will not be used for load balancing if any lower priority origin is healthy.Must be between 1 and 5
+azure,cdn,weight,1,1000,Must be between 1 and 1000
+azure,cdn,customCertificateSubjects,1,2,Must contain 1 or 2 entries.
+azure,cdn,priority,1,5,Higher priorities will not be used for load balancing if any lower priority origin is healthy.Must be between 1 and 5.
+azure,keyvault,required,2,10,Customer to specify the number of certificates (minimum 2 and maximum 10) to restore Security Domain.
+azure,keyvault,parameters,,25,If not specified the service will return up to 25 results.
+azure,keyvault,parameters,,,"In certain cases, the service might return fewer results than specified by maxresults (even 0 results) and also return a nextLink."
+azure,keyvault,lifetime_percentage,1,99,Value should be between 1 and 99.
+azure,keyvault,required,2,10,Customer to specify the number of certificates (minimum 2 and maximum 10) to restore Security Domain
+azure,keyvault,parameters,,25,"If not specified, the service will return up to 25 results."
+azure,paloaltonetworks,sourcePort,1,65535,Source port number (1-65535).
+azure,paloaltonetworks,destinationPort,1,65535,Destination port number (1-65535).
+azure,paloaltonetworks,pcapFilter,1,4,List of filters to match packets against (1-4 entries).
+azure,paloaltonetworks,pcapStages,1,4,List of firewall stages where packets should be captured (1-4 entries).
+azure,paloaltonetworks,durationInSec,1,180,Capture duration in seconds (1-180).
+azure,storageactions,parameters,3,18,Storage task names must be between 3 and 18 characters in length and use numbers and lower-case letters only.
+azure,operationalinsights,retentionInDays,4,730,"In Analytics table: the tables analytics retention in days, between 4 and 730."
+azure,operationalinsights,totalRetentionInDays,4,4383,"The table total retention in days, between 4 and 4383."
+azure,operationalinsights,retentionInDays,4,730,"The table retention in days, between 4 and 730."
+azure,anyscale,canaryPercent,0,100,The percentage of traffic to route to the canary version during rollout (0-100).
+azure,anyscale,maxSurgePercent,0,100,The maximum percentage of excess capacity allowed during rollout (0-100).
+azure,anyscale,trafficPercent,0,100,The traffic percentage for this version in a multi-version deployment (0-100).
+azure,anyscale,trafficPercent,,100,All version weights must sum to 100.
+azure,anyscale,weight,0,100,The target percentage of traffic sent to this version (0-100).
+azure,anyscale,currentWeight,0,100,The current percentage of traffic sent to this version (0-100).
+azure,cosmos-db,maxStalenessPrefix,1,2147483647,"Accepted range for this value is 1 – 2,147,483,647."
+azure,cosmos-db,maxIntervalInSeconds,5,86400,Accepted range for this value is 5 - 86400.
+azure,search,maxTokenLength,,300,The maximum token length that can be used is 300 characters.
+azure,search,maxTokenLength,,300,Maximum token length that can be used is 300 characters.
+azure,search,maxTokenLength,,300,Tokens longer than 300 characters are first split into tokens of length 300 and then each of those tokens is split based on the max token length set.
+azure,search,minimumPrecision,0.0,1.0,A value between 0 and 1 that be used to only include entities whose confidence score is greater than the value specified.
+azure,network,name,,70,Maximum length is 70 characters.
+azure,network,keyLength,1,128,"The virtual network connection reset shared key length, should between 1 and 128."
+azure,network,priority,1,4096,The value can be between 1 and 4096.
+azure,network,port,,64000,"Port number for the protocol, cannot be greater than 64000."
+azure,network,nextHopIpAddresses,2,64,Must contain between 2 and 64 IP addresses.
+azure,network,score,1,100,"The relative latency score between 1 and 100, higher values indicating a faster connection."
+azure,network,port,0,65535,Port to use for the endpoint (0-65535).
+azure,network,drainTimeoutInSec,1,3600,Acceptable values are from 1 second to 3600 seconds.
+azure,network,weightPerServer,1,100,Range between 1 and 100.
+azure,network,port,1,65535,The valid value ranges from 1 to 65535.
+azure,network,tcpIdleTimeoutInMinutes,4,64,"Valid values range from 4 to 64, inclusive."
+azure,network,httpPort,,64000,"Port number for explicit proxy http protocol, cannot be greater than 64000."
+azure,network,httpsPort,,64000,"Port number for explicit proxy https protocol, cannot be greater than 64000."
+azure,containerservice,containerLogMaxFiles,2,,The number must be ≥ 2.
+azure,containerservice,durationHours,4,24,Length of maintenance window range from 4 to 24 hours.
+azure,containerservice,allocatedOutboundPorts,0,64000,Allowed values are in the range of 0 to 64000 (inclusive).
+azure,containerservice,customCATrustCertificates,,10,A list of up to 10 base64 encoded CAs that will be added to the trust store on all nodes in the cluster.
+azure,containerservice,portStart,1,65535,"It should be ranged from 1 to 65535, and be less than or equal to portEnd."
+azure,containerservice,portEnd,1,65535,"It should be ranged from 1 to 65535, and be greater than or equal to portStart."
+azure,redisenterprise,startHourUtc,0,23,Start hour (0-23) in UTC when the maintenance window begins.
+azure,oracle,clusterName,,11,The cluster name can be no longer than 11 characters and is not case sensitive.
+azure,oracle,clusterName,,,The cluster name for Exadata and 2-node RAC virtual machine DB systems.
+azure,oracle,aclString,,,"Example: ['1.1.1.1','1.1.1.0/24','1.1.2.25']"
+azure,storage,parameters,3,24,Storage account names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+azure,storage,parameters,3,63,"Blob container names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only."
+azure,storage,parameters,3,63,"Encryption scope names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only."
+azure,storage,parameters,3,63,"File share names must be between 3 and 63 characters in length and use numbers, lower-case letters and dash (-) only."
+azure,storage,parameters,3,24,Storage task assignment names must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+azure,storage,parameters,3,63,A table name must be unique within a storage account and must be between 3 and 63 characters.The name must comprise of only alphanumeric characters and it cannot begin with a numeric character.
+azure,storage,lastNDays,1,36500,Where N is an integer value between 1 to 36500.
+azure,storage,timeToLive,1,30,The Time to Live (TTL) in days (1–30) for this container.
+azure,storage,days,1,365,The minimum specified value can be 1 and the maximum value can be 365.
+azure,storage,signedIdentifier,,64,"A unique value up to 64 characters in length that correlates to an access policy specified for the container, queue, or table."
+azure,storage,name,1,128,"This is the filter tag name, it can have 1 - 128 characters"
+azure,storage,value,0,256,"This is the filter tag value field used for tag based filtering, it can have 0 - 256 characters"
+azure,storage,targetPercent,10,100,The valid range is 10 to 100.
+azure,storage,FileChangeFeedRetentionInDays,1,365,"Specifies the number of days that change feed records are retained, between 1 and 365."
+azure,monitor,profiles,,20,A maximum of 20 profiles can be specified.
+azure,apimanagement,displayName,1,300,Must be 1 to 300 characters long.
+azure,apimanagement,serviceUrl,,2000,Cannot be more than 2000 characters long.
+azure,loadtestservice,index,1,5,Value of index can be 1 to 5.
+azure,redhatopenshift,clients,,20,External Auth OIDC clients There must not be more than 20 entries and entries must have unique namespace/name pairs.
+azure,resources,description,,4096,Max length of 4096 characters.
+azure,resources,parameters,,,"When the $top filter is not provided, it will return 500 records."
+azure,communication,message,,,The allowable content is defined by RFC 5724.
+azure,storagecache,balancePercent,0,100,The balance percentage (0-100).
+azure,edgeorder,parameters,3,24,The name of the address Resource within the specified resource group. address names must be between 3 and 24 characters in length and use any alphanumeric and underscore only.
+azure,maps,parameters,80,1500,Range from 80 to 1500.
+azure,maps,bbox,,,Projection used - EPSG:3857.
+azure,maps,features,2,,A route must have a minimum of 2 waypoints and the start and end points of the route cannot be viaWaypoints.
+azure,maps,maxSpeed,,,"For example, the current traffic flow is 60 km/hour."
+azure,webpubsub,webSocketKeepAliveIntervalInSeconds,1,120,Valid range: 1 to 120.
+azure,webpubsub,parameters,1,200,It should be between 1 and 200.
+azure,servicefabricmanagedclusters,frontendPort,1,65534,Acceptable values are between 1 and 65534.
+azure,servicefabricmanagedclusters,priority,1000,3000,The value can be in the range 1000 to 3000.
+azure,carbon,topItems,1,10,This value must be between 1 and 10.
+azure,hardwaresecuritymodules,parameters,3,23,Cloud HSM Cluster names must be between 3 and 23 characters in length.
+azure,cognitiveservices,confidenceScore,0,1,"Predicted score of answer span, value ranges from 0 to 1."
+azure,cognitiveservices,confidenceScoreThreshold,0,1,"Minimum threshold score for answers, value ranges from 0 to 1."
+azure,cognitiveservices,confidenceScore,0,1,"Answer confidence score, value ranges from 0 to 1."
+azure,cognitiveservices,confidenceScoreThreshold,0,1,"Minimum threshold score required to include an answer span, value ranges from 0 to 1."
+azure,cognitiveservices,topAnswersWithSpan,1,10,Number of Top answers to be considered for span prediction from 1 to 10.
+azure,cognitiveservices,parameters,,,"If the Operation-Id header matches an existing operation and the request is not identical to the prior request, it will fail with a 400 Bad Request."
+azure,cognitiveservices,input,,4096,The maximum length is 4096 characters.
+azure,cognitiveservices,top_logprobs,0,20,"An integer between 0 and 20 specifying the number of most likely tokens to return at each token position, each with an associated log probability. `logprobs` must be set to `true` if this parameter is used."
+azure,cognitiveservices,parameters,,256,Limited to 256 images per batch.
+azure,cognitiveservices,parameters,,64,Limited to 64 images.
+azure,cognitiveservices,parameters,1,1024,It must be between 1 and 1024.
+azure,cognitiveservices,faceIds,,1000,The number of faceIds is limited to 1000.
+azure,cognitiveservices,Level,0,1,A number ranging from 0 to 1 indicating the intensity level associated with a property.
+azure,batch,parameters,3,24,Batch account names must be between 3 and 24 characters in length and must use only numbers and lowercase letters.
+azure,batch,maxBatchInstancePercent,5,100,"The value of this field should be between 5 and 100, inclusive."
+azure,batch,vmSizes,,5,The list of VM sizes (up to 5) that may be allocated for the Pool.
+azure,batch,parameters,,1000,A maximum of 1000 applications can be returned.
+azure,cloudhealth,string256,,256,String with max length validation of 256 characters
+azure,azurestackhci,vlanId,0,4096,VLAN identifier (0-4096).
+azure,managednetworkfabric,peerASN,,,Peer ASN number.Example : 28
+azure,managednetworkfabric,serverCountPerRack,1,16,Number of servers.Possible values are from 1-16.
+azure,managednetworkfabric,hardwareAlertThreshold,20,100,Possible values are from 20 to 100.
+azure,managednetworkfabric,peerASN,,,ASN of PE devices for CE/PE connectivity.Example : 28
+azure,managednetworkfabric,vlanId,,,VLAN for CE/PE Layer 3 connectivity.Example : 501

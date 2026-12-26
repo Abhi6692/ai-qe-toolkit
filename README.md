@@ -11,6 +11,7 @@
 | [AI Test Reviewer](#ai-test-reviewer) | Finds tests that pass but would miss a real bug | `/ai-qe-toolkit:review-tests` |
 | [Bug Report Writer](#bug-report-writer) | Turns a Playwright trace into a bug report, with secrets hidden | `/ai-qe-toolkit:write-bug` |
 | [CI Failure Triage](#ci-failure-triage) | Sorts a red build into app, test and environment problems | `/ai-qe-toolkit:triage-ci` |
+| [Story to Tests](#story-to-tests) | Finds every rule in a user story, and the ones no test covers | `/ai-qe-toolkit:story-to-tests` |
 
 ## AI Test Reviewer
 
@@ -244,6 +245,55 @@ I broke eight open-source projects on purpose, 206 times, so the true cause of e
 - A test that breaks because the app changed on purpose shows up as "App". The tool can't know what you intended.
 - It hides passwords and tokens it recognises, but logs can hold others. Look before you share.
 
+## Story to Tests
+
+"The password must be at least 10 characters and include a number" looks like one criterion. It is two rules, and a test for the length says nothing about the number. This lists every rule in a story, says what to ask first, and checks that each rule has a test.
+
+```bash
+node ai-qe-toolkit/packages/story-tests/dist/cli.mjs plan story.md
+node ai-qe-toolkit/packages/story-tests/dist/cli.mjs check story.md cases.csv
+```
+
+My older [story-to-tests](https://github.com/Abhi6692/story-to-tests) marked AC2, AC3 and AC4 of its sample story as covered. This is what the new check says about the same test cases (`npm run demo:story`), shortened:
+
+```text
+AUTH-88 Reset a forgotten password
+8 test cases fully cover 1 of 9 rules
+
+Gaps
+  x AC2: Holds 2 rules, and TC02, TC03 only say "AC2". Which of these are tested?
+         AC2.1 The reset link expires after 30 minutes / AC2.2 The reset link can be used only once
+  x AC3: Holds 2 rules, and TC04, TC05 only say "AC3". Which of these are tested?
+         AC3.1 The new password must be at least 10 characters / AC3.2 The new password must include a number
+  x AC4.1: Not tested: just under 1 hour, just over 1 hour.
+```
+
+Nobody had tested a link that is used twice, or a password without a number.
+
+**It also finds** limits that are only tested on one side, numbers in the expected result that the story never mentions, results like "works as expected", and repeated cases.
+
+**It reads** stories in Markdown, Jira markup, tables and Gherkin, and test cases in JSON, `.feature` files and CSV from TestRail or Xray. `export` writes the same formats.
+
+**In Claude Code**, `/ai-qe-toolkit:story-to-tests story.md` writes the missing cases, checks them and keeps open questions open. The command line uses no AI: it drafts tests for limits and Given/When/Then only, and marks every other rule for you to write.
+
+### How accurate is it?
+
+I tested how well it reads limits such as "between 3 and 50 characters", on 158 sentences from Azure's API descriptions. Each one comes with its real minimum and maximum, and none was used to write the rules.
+
+| | Right | One side only | Missed | Wrong |
+|---|---|---|---|---|
+| My older story-to-tests | 45 (28%) | 1 | 112 | 0 |
+| This tool | **141 (89%)** | 2 | 12 | 3 |
+
+These are reference texts, not user stories, so your result will differ. The splitting and the coverage check have not been measured. [How it was measured, and what it doesn't show](packages/story-tests/accuracy/README.md).
+
+### Limits of Story to Tests
+
+- English only.
+- It splits sentences by pattern. A long or unusual one can end up as one rule, or split in the wrong place, so read the rule list.
+- "Covered" means that a test points to the rule and tries its limits. It does not prove that the test would catch the bug.
+- It can't see rules the story leaves out.
+
 ## Limits of the reviewer
 
 - JavaScript and TypeScript only. Java and Python are not supported.
@@ -257,18 +307,21 @@ I broke eight open-source projects on purpose, 206 times, so the true cause of e
 - [x] **v0.1** AI Test Reviewer
 - [x] **v0.2** Bug Report Writer
 - [x] **v0.3** CI Failure Triage, with a published accuracy score
-- [ ] **v0.4** [story-to-tests](https://github.com/Abhi6692/story-to-tests), [api-test-agent](https://github.com/Abhi6692/api-test-agent) and [llm-eval-harness](https://github.com/Abhi6692/llm-eval-harness)
+- [x] **v0.4** Story to Tests
+- [ ] **v0.5** [api-test-agent](https://github.com/Abhi6692/api-test-agent) and [llm-eval-harness](https://github.com/Abhi6692/llm-eval-harness)
 
 ## Development
 
 ```bash
 npm install
-npm test                 # tests for all three tools
+npm test                 # tests for all four tools
 npm run demo             # review the weak demo suite
 npm run demo:mutation    # mutation scores for both suites
 npm run demo:bugs        # failing Playwright tests, then a bug report for each
 npm run demo:triage      # triage the sample failed build
+npm run demo:story       # find the gaps in the sample test cases
 npm run accuracy         # how often the triage is right
+npm run accuracy:limits  # how often limits in a sentence are read right
 npm run build            # rebuild packages/*/dist (commit the result)
 ```
 
