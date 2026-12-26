@@ -1,0 +1,21 @@
+{
+  "name": "@ai-qe-toolkit/test-reviewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds tests that pass but prove little: weak assertions, swallowed failures, weakened checks and surviving mutants.",
+  "type": "module",
+  "bin": { "review-tests": "dist/cli.mjs" },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --minify-syntax --outfile=dist/cli.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/parser": "^8.1.9",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

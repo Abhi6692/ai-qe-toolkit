@@ -1,0 +1,31 @@
+name: AI Test Reviewer
+description: Flags tests that pass but prove little, and edits that make a test easier to pass.
+branding: { icon: check-circle, color: purple }
+inputs:
+  base:
+    description: Git ref to compare with. Needs a full checkout (fetch-depth 0). Empty reviews every test.
+    default: ''
+  path:
+    description: File or folder to review.
+    default: .
+  mutation-report:
+    description: Path to a StrykerJS JSON report, if you have one.
+    default: ''
+  fail-on:
+    description: error, warning or none. The default only reports.
+    default: none
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        TARGET: ${{ inputs.path }}
+        MUTATION: ${{ inputs.mutation-report }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        CLI: ${{ github.action_path }}/dist/cli.mjs
+      run: |
+        args=(--format github --summary "$GITHUB_STEP_SUMMARY" --fail-on "$FAIL_ON")
+        if [ -n "$BASE" ]; then args+=("--base=$BASE"); fi
+        if [ -n "$MUTATION" ]; then args+=("--mutation=$MUTATION"); fi
+        node "$CLI" "${args[@]}" -- "$TARGET"
