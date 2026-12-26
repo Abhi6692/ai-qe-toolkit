@@ -1,0 +1,54 @@
+{
+  "report only": {
+    "app": {
+      "runs": 96,
+      "right": 31,
+      "wrong": 0,
+      "unsure": 65
+    },
+    "test": {
+      "runs": 96,
+      "right": 30,
+      "wrong": 7,
+      "unsure": 59
+    },
+    "environment": {
+      "runs": 14,
+      "right": 9,
+      "wrong": 0,
+      "unsure": 5
+    },
+    "total": {
+      "runs": 206,
+      "right": 70,
+      "wrong": 7,
+      "unsure": 129
+    }
+  },
+  "report and change": {
+    "app": {
+      "runs": 96,
+      "right": 92,
+      "wrong": 3,
+      "unsure": 1
+    },
+    "test": {
+      "runs": 96,
+      "right": 92,
+      "wrong": 1,
+      "unsure": 3
+    },
+    "environment": {
+      "runs": 14,
+      "right": 9,
+      "wrong": 1,
+      "unsure": 4
+    },
+    "total": {
+      "runs": 206,
+      "right": 193,
+      "wrong": 5,
+      "unsure": 8
+    }
+  }
+}

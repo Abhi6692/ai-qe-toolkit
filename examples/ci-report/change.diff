@@ -1,0 +1,21 @@
+diff --git a/app/index.html b/app/index.html
+index 1469cef..d8a6b10 100644
+--- a/app/index.html
++++ b/app/index.html
+@@ -5 +5 @@
+-<title>Demo shop</title>
++<title>Shop</title>
+diff --git a/app/server.mjs b/app/server.mjs
+index a3276b1..39982a7 100644
+--- a/app/server.mjs
++++ b/app/server.mjs
+@@ -20 +20 @@ createServer((req, res) => {
+-      return data.code === 'SAVE10' ? json(res, 200, { discount: 25 }) : json(res, 404, { error: 'Unknown coupon' });
++      return data.code === 'SAVE10' ? json(res, 200, { discount: 10 }) : json(res, 404, { error: 'Unknown coupon' });
+diff --git a/tests/shop.spec.ts b/tests/shop.spec.ts
+index ceee8b1..9eaf621 100644
+--- a/tests/shop.spec.ts
++++ b/tests/shop.spec.ts
+@@ -28 +28 @@ test.describe('cart', () => {
+-    await page.getByRole('button', { name: 'Save for later' }).click();
++    await page.getByRole('button', { name: 'Save to wishlist' }).click();
