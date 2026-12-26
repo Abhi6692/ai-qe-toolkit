@@ -6,7 +6,7 @@
     {
       "name": "ai-qe-toolkit",
       "source": "./",
-      "description": "Review AI-written tests for weak assertions, hidden failures and bugs they would miss.",
+      "description": "Review AI-written tests for bugs they would miss, and turn a Playwright trace into a bug report with secrets hidden.",
       "category": "testing"
     }
   ]
