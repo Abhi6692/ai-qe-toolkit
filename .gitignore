@@ -1,5 +1,7 @@
 node_modules/
 reports/
+bug-reports/
+test-results/
 coverage/
 .stryker-tmp/
 .env
