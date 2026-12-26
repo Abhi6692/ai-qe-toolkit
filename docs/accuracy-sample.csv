@@ -1,0 +1,41 @@
+n,repo,file,line,rule,test,label,reason
+1,actualbudget/actual@3411165,packages/loot-core/src/shared/schedules.test.ts,1416,weak-assertions,schedules > shared presets > every preset has a label entry,right,
+2,immich-app/immich@18a49e6,web/src/routes/(user)/user-settings/page.spec.ts,720,no-assertion,shows when the server license was activated,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+3,actualbudget/actual@3411165,packages/cli/src/lock.test.ts,65,weak-assertions,acquireExclusive > returns a release function that frees the lock,right,
+4,outline/outline@5583d46,server/commands/accountProvisioner.test.ts,526,weak-assertions,accountProvisioner > hosted > should throw an error when authentication provider is disabled,right,
+5,outline/outline@5583d46,server/commands/accountProvisioner.test.ts,618,weak-assertions,accountProvisioner > hosted > should throw an error when the domain is not allowed,right,
+6,outline/outline@5583d46,server/policies/user.test.ts,21,weak-assertions,policies/user > readEmail > should allow admin to read other users' emails,debatable,toBeTruthy on a yes/no permission; exact enough for some teams
+7,actualbudget/actual@3411165,packages/loot-core/src/server/db/index.test.ts,178,snapshot-only,Database > transactions get child transactions in the right order,right,
+8,outline/outline@5583d46,server/queues/tasks/DocumentSubscriptionAddOwnerTask.test.ts,44,weak-assertions,DocumentSubscriptionAddOwnerTask > should respect a previous unsubscribe,right,
+9,mattermost/desktop@79e9772,src/app/menus/tray.test.js,101,weak-assertions,main/menus/tray > should open main window if it is not visible when clicking settings,right,
+10,actualbudget/actual@3411165,packages/loot-core/src/platform/server/sqlite/storage/idb-memory.test.ts,532,weak-assertions,IndexedDB in-memory store > flushes close writes still in flight,right,
+11,actualbudget/actual@3411165,packages/crdt/src/crdt/timestamp.test.ts,21,always-true,Timestamp > comparison > should be in order,right,
+12,immich-app/immich@18a49e6,web/src/routes/admin/system-settings/page.spec.ts,333,no-assertion,settings set outside the database > storage template options are disabled when locked,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+13,immich-app/immich@18a49e6,server/test/medium/specs/services/search.service.spec.ts,91,weak-assertions,SearchService.name > should work,right,
+14,immich-app/immich@18a49e6,server/test/medium/specs/sync/sync-asset-face.spec.ts,103,duplicate-test,SyncEntityType.AssetFaceV2 > should detect and sync the first asset face,wrong,Two describes share a name; the bodies match but the message was misleading; wording fixed since
+15,immich-app/immich@18a49e6,web/src/routes/admin/system-settings/page.spec.ts,17,no-assertion,user settings > a number setting below its minimum snaps to the minimum on blur,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+16,immich-app/immich@18a49e6,server/src/services/database-backup.service.spec.ts,53,weak-assertions,DatabaseBackupService.name > should work,right,
+17,actualbudget/actual@3411165,packages/desktop-client/src/components/transactions/TransactionsTable.test.tsx,1470,weak-assertions,Transactions > Schedule button for future-dated new transactions > shows the Schedule button for a future-dated new transaction,right,
+18,immich-app/immich@18a49e6,server/src/services/memory.service.spec.ts,143,weak-assertions,MemoryService.name > create > should create a memory without assets,right,
+19,mattermost/desktop@79e9772,src/main/app/initialize.test.js,304,no-assertion,main/app/initialize > should initialize without errors,right,
+20,actualbudget/actual@3411165,packages/sync-server/src/app-enablebanking/tests/poll-auth.spec.ts,154,weak-assertions,Enable Banking Express routes > POST /aspsps > handles API errors gracefully,right,
+21,immich-app/immich@18a49e6,server/test/medium/specs/services/timeline.service.spec.ts,235,duplicate-test,TimelineService.name > getTimeBucket > should return time bucket in trash,right,
+22,immich-app/immich@18a49e6,server/src/services/shared-link.service.spec.ts,26,weak-assertions,SharedLinkService.name > should work,right,
+23,immich-app/immich@18a49e6,web/src/routes/(user)/people/page.spec.ts,170,no-assertion,fills the search input with the name from the url,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+24,immich-app/immich@18a49e6,server/test/medium/specs/sync/sync-album.spec.ts,120,duplicate-test,SyncRequestType.AlbumsV2 > shared albums > should detect and sync an album share (share before sync),right,
+25,mattermost/desktop@79e9772,src/main/app/initialize.test.js,328,no-assertion,main/app/initialize > initializeBeforeAppReady > should exit the app when single instance lock fails,right,
+26,mattermost/desktop@79e9772,src/common/views/viewManager.test.js,440,duplicate-test,ViewManager > getViewTitle > should not consider duplicate channelNames within the same view,right,
+27,actualbudget/actual@3411165,packages/loot-core/src/server/main.test.ts,807,snapshot-only,Budget > budget updates when changing a category,right,
+28,immich-app/immich@18a49e6,server/src/services/library.service.spec.ts,620,no-assertion,LibraryService.name > onShutdown > should do nothing if instance does not have the watch lock,right,
+29,immich-app/immich@18a49e6,web/src/routes/(user)/albums/page.spec.ts,20,no-assertion,shows a cover image for an album without a thumbnail,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+30,actualbudget/actual@3411165,packages/loot-core/src/server/db/index.test.ts,117,snapshot-only,Database > transactions are sorted by id as a last resort,right,
+31,outline/outline@5583d46,server/policies/document.test.ts,1143,weak-assertions,document owners > should allow an owner with edit access to manage the document,debatable,toBeTruthy on a yes/no permission; exact enough for some teams
+32,outline/outline@5583d46,server/utils/getInstallationInfo.test.ts,9,weak-assertions,getVersion > should return the current version,right,
+33,immich-app/immich@18a49e6,web/src/routes/(user)/people/manage/page.spec.ts,28,no-assertion,keeps toggled hidden state when loading more people,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+34,outline/outline@5583d46,server/policies/collection.test.ts,586,weak-assertions,manage templates > templateManagement is managers (admin) > should allow member with admin membership,debatable,toBeTruthy on a yes/no permission; exact enough for some teams
+35,immich-app/immich@18a49e6,server/src/services/partner.service.spec.ts,19,weak-assertions,PartnerService.name > should work,right,
+36,actualbudget/actual@3411165,packages/desktop-client/src/components/mobile/payees/MobilePayeesPage.test.tsx,80,weak-assertions,MobilePayeesPage > renders search box,wrong,Element was found by its placeholder text through a variable
+37,outline/outline@5583d46,server/policies/document.test.ts,322,weak-assertions,duplicate > should allow members to duplicate from a read-write collection,debatable,toBeTruthy on a yes/no permission; exact enough for some teams
+38,outline/outline@5583d46,server/policies/user.test.ts,33,weak-assertions,policies/user > readEmail > should allow members to read other members' emails when emailDisplay is 'members' (default),debatable,toBeTruthy on a yes/no permission; exact enough for some teams
+39,immich-app/immich@18a49e6,web/src/routes/(user)/utilities/duplicates/[[photos=photos]]/[[assetId=id]]/page.spec.ts,113,no-assertion,info rows show a tooltip on hover,wrong,expect.element (Vitest browser mode) was not recognised; fixed since
+40,immich-app/immich@18a49e6,server/src/services/notification-admin.service.spec.ts,38,weak-assertions,NotificationAdminService.name > should work,right,
