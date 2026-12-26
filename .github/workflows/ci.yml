@@ -46,6 +46,12 @@ jobs:
           path: examples/shop/tests/ai-written
       - name: Mutation scores for both demo suites
         run: npm run demo:mutation
+      - name: Triage the sample failed build
+        uses: ./packages/ci-triage
+        with:
+          reports: examples/ci-report/report.xml
+      - name: Check that the published accuracy still holds
+        run: npm run accuracy -- --check
 
   bug-reports:
     needs: test
