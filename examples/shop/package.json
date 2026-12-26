@@ -1,0 +1,20 @@
+{
+  "name": "shop-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "coverage:ai": "vitest run tests/ai-written --coverage",
+    "coverage:improved": "vitest run tests/improved --coverage",
+    "mutation": "npm run mutation:ai && npm run mutation:improved",
+    "mutation:ai": "node ../../packages/test-reviewer/dist/cli.mjs tests/ai-written --run-mutation --stryker-config stryker.ai-written.json --fail-on none",
+    "mutation:improved": "node ../../packages/test-reviewer/dist/cli.mjs tests/improved --run-mutation --stryker-config stryker.improved.json --fail-on none"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}

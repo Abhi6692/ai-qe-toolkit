@@ -1,0 +1,6 @@
+{
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.ai-written.config.ts" },
+  "mutate": ["src/**/*.ts"],
+  "reporters": ["json"]
+}
