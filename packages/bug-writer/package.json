@@ -1,0 +1,21 @@
+{
+  "name": "@ai-qe-toolkit/bug-writer",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Turns a Playwright trace into a bug report: steps, expected, actual and evidence, with secrets hidden.",
+  "type": "module",
+  "bin": { "write-bug": "dist/cli.mjs" },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --minify-syntax --outfile=dist/cli.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
