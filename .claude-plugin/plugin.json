@@ -1,0 +1,11 @@
+{
+  "name": "ai-qe-toolkit",
+  "displayName": "AI QE Toolkit",
+  "version": "0.1.0",
+  "description": "AI-assisted testing tools for quality engineers. v0.1: review AI-written tests for weak assertions, hidden failures and bugs they would miss.",
+  "author": { "name": "Abhishek Sarkar", "url": "https://github.com/Abhi6692" },
+  "homepage": "https://github.com/Abhi6692/ai-qe-toolkit",
+  "repository": "https://github.com/Abhi6692/ai-qe-toolkit",
+  "license": "MIT",
+  "keywords": ["testing", "qa", "sdet", "test-review", "mutation-testing", "playwright", "vitest", "jest"]
+}
