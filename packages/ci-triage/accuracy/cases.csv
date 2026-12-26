@@ -1,0 +1,332 @@
+id,used_for,project,cause,failed_tests,what_was_broken,file,line,before,after
+ufo-app-1,writing the rules,ufo,app,43,code change,src/encoding.ts,82,"return encodeQueryValue(text).replace(EQUAL_RE, ""%3D"");",return undefined;
+ufo-app-2,writing the rules,ufo,app,102,code change,src/encoding.ts,127,"return decodeURIComponent("""" + text);",return undefined;
+ufo-app-3,writing the rules,ufo,app,2,code change,src/url.ts,66,"return q.length > 0 ? ""?"" + q : """";",return undefined;
+ufo-app-4,writing the rules,ufo,app,17,code change,src/query.ts,53,"if (parametersString[0] === ""?"") {","if (parametersString[0] !== ""?"") {"
+ufo-app-5,writing the rules,ufo,app,3,code change,src/url.ts,24,"if (typeof input !== ""string"") {","if (!typeof input !== ""string"") {"
+ufo-app-6,writing the rules,ufo,app,45,code change,src/encoding.ts,154,"return decode(text.replace(PLUS_RE, "" ""));",return undefined;
+ufo-app-7,writing the rules,ufo,app,6,code change,src/utils.ts,198,"if (hasTrailingSlash(input, true)) {","if (!hasTrailingSlash(input, true)) {"
+ufo-app-8,writing the rules,ufo,app,84,code change,src/query.ts,74,return object as T;,return undefined;
+ufo-app-9,writing the rules,ufo,app,5,code change,src/utils.ts,774,"return (parsed.pathname || ""/"") + parsed.search + parsed.hash;",return undefined;
+ufo-app-10,writing the rules,ufo,app,11,code change,src/parse.ts,88,"auth: auth ? auth.slice(0, Math.max(0, auth.length - 1)) : """",","auth: auth ? auth.slice(0, Math.max(0, auth.size - 1)) : """","
+ufo-test-1,writing the rules,ufo,test,1,expected,test/parse.test.ts,286,"expect(parseFilename(""/path/to/filename.ext"")).toEqual(""filename.ext"");","expect(parseFilename(""/path/to/filename.ext"")).toEqual(""filename.extx"");"
+ufo-test-2,writing the rules,ufo,test,1,expected,test/trailing-slash.test.ts,101,"expect(withoutTrailingSlash()).toBe(""/"");","expect(withoutTrailingSlash()).toBe(""/x"");"
+ufo-test-3,writing the rules,ufo,test,1,call,test/punycode.test.ts,10,.filter((t) => t.output && !ignoredTests.has(t.input));,.filter((t) => t.output && !ignoredTests.hasNow(t.input));
+ufo-test-4,writing the rules,ufo,test,3,expected,test/utilities.test.ts,274,"expect(isEqual(t.input[0], t.input[1], t.input[2])).toBe(t.out);","expect(isEqual(t.input[0], t.input[1], t.input[3])).toBe(t.out);"
+ufo-test-5,writing the rules,ufo,test,4,expected,test/is-same.test.ts,16,"expect(isSamePath(u1, u2)).toBe(true);","expect(isSamePath(u1, u3)).toBe(true);"
+ufo-test-6,writing the rules,ufo,test,1,expected,test/url.test.ts,51,"expect(() => url.append(url)).toThrow(""Cannot append a URL with protocol"");","expect(() => url.append(url)).toThrow(""Cannot append a URL with protocolx"");"
+ufo-test-7,writing the rules,ufo,test,1,expected,test/url.test.ts,15,"expect(url.query).toMatchObject({ query: ""value"", v: [""1"", ""2""] });","expect(url.query).toMatchObject({ query: ""value"", v: [""1"", ""2x""] });"
+ufo-test-8,writing the rules,ufo,test,1,expected,test/is-same.test.ts,22,"expect(isSamePath(u1, u2)).toBe(false);","expect(isSamePath(u1, u3)).toBe(false);"
+ufo-test-9,writing the rules,ufo,test,6,call,test/encoding.test.ts,206,expect(decodeQueryKey(t.input.toString())).toStrictEqual(t.out);,expect(decodeQueryKey(t.input.toStringNow())).toStrictEqual(t.out);
+ufo-test-10,writing the rules,ufo,test,1,call,test/utilities.test.ts,272,"t.input[2] ? JSON.stringify(t.input[2]) : """"","t.input[2] ? JSON.stringifyNow(t.input[2]) : """""
+itsdangerous-app-1,writing the rules,itsdangerous,app,62,code change,src/itsdangerous/timed.py,212,return payload,return None
+itsdangerous-app-2,writing the rules,itsdangerous,app,61,code change,src/itsdangerous/_json.py,12,return _json.loads(payload),return None
+itsdangerous-app-3,writing the rules,itsdangerous,app,66,code change,src/itsdangerous/_json.py,18,"return _json.dumps(obj, **kwargs)",return None
+itsdangerous-app-4,writing the rules,itsdangerous,app,38,code change,src/itsdangerous/url_safe.py,57,is_compressed = False,is_compressed = True
+itsdangerous-app-5,writing the rules,itsdangerous,app,220,code change,src/itsdangerous/serializer.py,276,"return want_bytes(self.serializer.dumps(obj, **self.serializer_kwargs))",return None
+itsdangerous-app-6,writing the rules,itsdangerous,app,279,code change,src/itsdangerous/signer.py,71,return [want_bytes(secret_key)],return None
+itsdangerous-app-7,writing the rules,itsdangerous,app,261,code change,src/itsdangerous/signer.py,165,if digest_method is None:,if digest_method is not None:
+itsdangerous-app-8,writing the rules,itsdangerous,app,245,code change,src/itsdangerous/signer.py,28,"return hmac.compare_digest(sig, self.get_signature(key, value))",return None
+itsdangerous-app-9,writing the rules,itsdangerous,app,61,code change,src/itsdangerous/url_safe.py,53,"return super().load_payload(json, *args, **kwargs)",return None
+itsdangerous-app-10,writing the rules,itsdangerous,app,74,code change,src/itsdangerous/timed.py,156,"return value, self.timestamp_to_datetime(ts_int)",return None
+itsdangerous-test-1,writing the rules,itsdangerous,test,1,call,tests/test_itsdangerous/test_encoding.py,26,with pytest.raises(BadData):,with pytest.raisesNow(BadData):
+itsdangerous-test-2,writing the rules,itsdangerous,test,1,deleted-line,tests/test_itsdangerous/test_timed.py,51,"signed = other.sign(""value"")",pass
+itsdangerous-test-3,writing the rules,itsdangerous,test,3,call,tests/test_itsdangerous/test_signer.py,101,out = signer.unsign(signed),out = signer.unsignNow(signed)
+itsdangerous-test-4,writing the rules,itsdangerous,test,36,deleted-line,tests/test_itsdangerous/test_url_safe.py,24,"return partial(URLSafeTimedSerializer, secret_key=""secret-key"")",pass
+itsdangerous-test-5,writing the rules,itsdangerous,test,3,expected,tests/test_itsdangerous/test_signer.py,32,"assert out == b""my string""","assert out == b""my stringx"""
+itsdangerous-test-6,writing the rules,itsdangerous,test,32,deleted-line,tests/test_itsdangerous/test_url_safe.py,14,"return partial(URLSafeSerializer, secret_key=""secret-key"")",pass
+itsdangerous-test-7,writing the rules,itsdangerous,test,2,deleted-line,tests/test_itsdangerous/test_encoding.py,13,out = want_bytes(value),pass
+itsdangerous-test-8,writing the rules,itsdangerous,test,1,deleted-line,tests/test_itsdangerous/test_timed.py,79,"signed = signer.sign(""value"")",pass
+itsdangerous-test-9,writing the rules,itsdangerous,test,1,deleted-line,tests/test_itsdangerous/test_encoding.py,27,"base64_decode(""12345"")",pass
+itsdangerous-test-10,writing the rules,itsdangerous,test,1,expected,tests/test_itsdangerous/test_timed.py,56,"assert ""missing"" in str(exc_info.value)","assert ""missingx"" in str(exc_info.value)"
+itsdangerous-environment-1,writing the rules,itsdangerous,environment,2,Python package freezegun not installed,,,,
+python-slugify-app-1,writing the rules,python-slugify,app,1,code change,slugify/__main__.py,61,"return repl.split(SEP, 1)",return None
+python-slugify-app-2,writing the rules,python-slugify,app,7,code change,slugify/special.py,10,for item in char_list:,for item not in char_list:
+python-slugify-app-3,writing the rules,python-slugify,app,6,code change,slugify/slugify.py,239,"if rules and replacement_stage in ('both', 'post'):","if rules and replacement_stage not in ('both', 'post'):"
+python-slugify-app-4,writing the rules,python-slugify,app,16,code change,slugify/__main__.py,72,return args,return None
+python-slugify-app-5,writing the rules,python-slugify,app,7,code change,slugify/special.py,13,if upper_dict not in char_list and char != upper_dict[0]:,if upper_dict not not in char_list and char != upper_dict[0]:
+python-slugify-app-6,writing the rules,python-slugify,app,13,code change,slugify/slugify.py,160,return ''.join(parts),return None
+python-slugify-app-7,writing the rules,python-slugify,app,8,code change,slugify/__main__.py,27,"parser.add_argument(""--word-boundary"", action='store_true', default=False,","parser.add_argument(""--word-boundary"", action='store_true', default=True,"
+python-slugify-app-8,writing the rules,python-slugify,app,2,code change,slugify/slugify.py,171,if not regex_pattern:,if regex_pattern:
+python-slugify-app-9,writing the rules,python-slugify,app,7,code change,slugify/slugify.py,211,"rules = tuple((old, new) for old, new in replacements) if replacements else ()","rules = tuple((old, new) for old, new not in replacements) if replacements else ()"
+python-slugify-app-10,writing the rules,python-slugify,app,1,code change,slugify/__main__.py,111,if __name__ == '__main__':,if __name__ != '__main__':
+python-slugify-test-1,writing the rules,python-slugify,test,1,call,tests/test_add_uppercase_error.py,24,with pytest.raises(ValueError):,with pytest.raisesNow(ValueError):
+python-slugify-test-2,writing the rules,python-slugify,test,1,call,tests/test_release.py,442,"self.assertEqual(public_slugify('abcdef', max_length=3, word_boundary=True), 'abc')","self.assertEqualNow(public_slugify('abcdef', max_length=3, word_boundary=True), 'abc')"
+python-slugify-test-3,writing the rules,python-slugify,test,1,expected,tests/test_release.py,356,"self.assertEqual(slugify(f'&#{prefix}41; &#{prefix}e9;', allow_unicode=True), 'a-é')","self.assertEqual(slugify(f'&#{prefix}41; &#{prefix}e9;', allow_unicode=True), 'a-éx')"
+python-slugify-test-4,writing the rules,python-slugify,test,1,expected,tests/test_modern_combining_marks.py,73,"self.assertGreater(len(set(map(unicodedata.category, text))), 25)","self.assertGreater(len(set(map(unicodedata.category, text))), 26)"
+python-slugify-test-5,writing the rules,python-slugify,test,1,expected,tests/test_legacy.py,65,"self.assertEqual(r, ""jaja-lol"")","self.assertEqual(r, ""jaja-lolx"")"
+python-slugify-test-6,writing the rules,python-slugify,test,1,call,tests/test_legacy_backend_errors.py,18,with pytest.raises(ModuleNotFoundError) as raised:,with pytest.raisesNow(ModuleNotFoundError) as raised:
+python-slugify-test-7,writing the rules,python-slugify,test,1,deleted-line,tests/test_legacy.py,265,txt = '影師嗎',pass
+python-slugify-test-8,writing the rules,python-slugify,test,1,expected,tests/test_add_uppercase_error.py,29,"assert original == [('a', 'b'), ('bad',)], (","assert original == [('a', 'b'), ('badx',)], ("
+python-slugify-test-9,writing the rules,python-slugify,test,1,expected,tests/test_modern_combining_marks.py,33,"self.assertEqual(modern(text), unicodedata.normalize('NFKC', expected))","self.assertEqual(modern(text), unicodedata.normalize('NFKCx', expected))"
+python-slugify-test-10,writing the rules,python-slugify,test,1,call,tests/test_cli_interrupt.py,13,assert capsys.readouterr().out == 'hello-world\n',assert capsys.readouterrNow().out == 'hello-world\n'
+python-slugify-environment-1,writing the rules,python-slugify,environment,20,Python package text_unidecode not installed,,,,
+demo-shop-app-1,writing the rules,demo-shop,app,1,code change,app/index.html,42,if (r.ok) $('[data-testid=total]').textContent = `₹${250 - (await r.json()).discount}`;,if (!r.ok) $('[data-testid=total]').textContent = `₹${250 - (await r.json()).discount}`;
+demo-shop-app-2,writing the rules,demo-shop,app,2,code change,app/index.html,47,if (orderId) $('[role=status]').textContent = `Order ${orderId} placed`;,if (!orderId) $('[role=status]').textContent = `Order ${orderId} placed`;
+demo-shop-app-3,writing the rules,demo-shop,app,4,code change,app/server.mjs,14,"req.on('data', (chunk) => (body += chunk));","req.on('datax', (chunk) => (body += chunk));"
+demo-shop-app-4,writing the rules,demo-shop,app,2,code change,app/server.mjs,22,if (req.url === '/api/orders') {,if (!req.url === '/api/orders') {
+demo-shop-app-5,writing the rules,demo-shop,app,2,code change,app/server.mjs,24,"return json(res, 201, { orderId: 'A1001' });",return undefined;
+demo-shop-app-6,writing the rules,demo-shop,app,3,code change,app/server.mjs,19,if (req.url === '/api/coupon') {,if (req.url !== '/api/coupon') {
+demo-shop-app-7,writing the rules,demo-shop,app,1,code change,app/server.mjs,20,"return data.code === 'SAVE10' ? json(res, 200, { discount: 25 }) : json(res, 404, { error: 'Unknown coupon' });",return undefined;
+demo-shop-test-1,writing the rules,demo-shop,test,1,expected,tests/shop.spec.ts,33,await expect(page.getByRole('status')).toHaveText('Order A1001 placed');,await expect(page.getByRole('status')).toHaveText('Order A1001 placedx');
+demo-shop-test-2,writing the rules,demo-shop,test,1,call,tests/shop.spec.ts,13,"await page.getByRole('button', { name: 'Apply coupon' }).click();","await page.getByRoleNow('button', { name: 'Apply coupon' }).click();"
+demo-shop-test-3,writing the rules,demo-shop,test,1,deleted-line,tests/shop.spec.ts,21,"await page.getByRole('button', { name: 'Place order' }).click();",;
+demo-shop-test-4,writing the rules,demo-shop,test,4,call,tests/shop.spec.ts,8,"await page.getByRole('button', { name: 'Sign in' }).click();","await page.getByRoleNow('button', { name: 'Sign in' }).click();"
+demo-shop-test-5,writing the rules,demo-shop,test,1,call,tests/shop.spec.ts,12,await page.getByLabel('Coupon').fill('SAVE10');,await page.getByLabelNow('Coupon').fill('SAVE10');
+demo-shop-test-6,writing the rules,demo-shop,test,1,expected,tests/shop.spec.ts,27,await expect(page.getByRole('status')).toHaveText('Saved');,await expect(page.getByRole('status')).toHaveText('Savedx');
+demo-shop-test-7,writing the rules,demo-shop,test,1,expected,tests/shop.spec.ts,22,await expect(page.getByRole('status')).toHaveText(/Order .+ placed/);,await expect(page.getByRole('statusx')).toHaveText(/Order .+ placed/);
+demo-shop-test-8,writing the rules,demo-shop,test,1,call,tests/shop.spec.ts,19,await page.getByLabel('Pincode').fill('011001');,await page.getByLabelNow('Pincode').fill('011001');
+demo-shop-test-9,writing the rules,demo-shop,test,1,locator,tests/shop.spec.ts,14,await expect(page.getByTestId('total')).toHaveText('₹225');,await expect(page.getByTestId('old total')).toHaveText('₹225');
+demo-shop-test-10,writing the rules,demo-shop,test,1,call,tests/shop.spec.ts,31,await page.getByLabel('Pincode').fill('411001');,await page.getByLabelNow('Pincode').fill('411001');
+demo-shop-environment-1,writing the rules,demo-shop,environment,4,app server not running,,,,
+demo-shop-environment-2,writing the rules,demo-shop,environment,4,gateway answers 503,,,,
+demo-shop-environment-3,writing the rules,demo-shop,environment,4,browser not installed,,,,
+commons-csv-app-1,writing the rules,commons-csv,app,1,code change,src/main/java/org/apache/commons/csv/CSVFormat.java,2000,return withTrailingDelimiter(true);,return withTrailingDelimiter(false);
+commons-csv-app-2,writing the rules,commons-csv,app,14,code change,src/main/java/org/apache/commons/csv/CSVPrinter.java,101,if (format.getHeaderComments() != null) {,if (format.getHeaderComments() == null) {
+commons-csv-app-3,writing the rules,commons-csv,app,1,code change,src/main/java/org/apache/commons/csv/CSVFormat.java,383,.withIgnoreEmptyLines(false),.withIgnoreEmptyLines(true)
+commons-csv-app-4,writing the rules,commons-csv,app,91,code change,src/main/java/org/apache/commons/csv/Assertions.java,34,if (parameter == null) {,if (parameter != null) {
+commons-csv-app-5,writing the rules,commons-csv,app,1,code change,src/main/java/org/apache/commons/csv/CSVParser.java,597,this.addRecordValue(true);,this.addRecordValue(false);
+commons-csv-app-6,writing the rules,commons-csv,app,7,code change,src/main/java/org/apache/commons/csv/CSVFormat.java,1087,if (null == nullString) {,if (null != nullString) {
+commons-csv-app-7,writing the rules,commons-csv,app,100,code change,src/main/java/org/apache/commons/csv/Lexer.java,139,while (token.type == INVALID) {,while (token.type != INVALID) {
+commons-csv-app-8,writing the rules,commons-csv,app,1,code change,src/main/java/org/apache/commons/csv/CSVFormat.java,754,return false;,return true;
+commons-csv-app-9,writing the rules,commons-csv,app,2,code change,src/main/java/org/apache/commons/csv/CSVPrinter.java,75,private boolean newRecord = true;,private boolean newRecord = false;
+commons-csv-app-10,writing the rules,commons-csv,app,184,code change,src/main/java/org/apache/commons/csv/CSVFormat.java,1441,if (commentMarker != null && delimiter == commentMarker.charValue()) {,if (commentMarker == null && delimiter == commentMarker.charValue()) {
+commons-csv-test-1,writing the rules,commons-csv,test,1,expected,src/test/java/org/apache/commons/csv/CSVFormatTest.java,229,"assertEquals(""\n"", cSVFormatOne.getRecordSeparator());","assertEquals(""\nx"", cSVFormatOne.getRecordSeparator());"
+commons-csv-test-2,writing the rules,commons-csv,test,1,deleted-line,src/test/java/org/apache/commons/csv/CSVParserTest.java,725,iterator.next();,;
+commons-csv-test-3,writing the rules,commons-csv,test,2,deleted-line,src/test/java/org/apache/commons/csv/TokenMatchersTest.java,38,"token.content.append(""content"");",;
+commons-csv-test-4,writing the rules,commons-csv,test,1,expected,src/test/java/org/apache/commons/csv/CSVParserTest.java,469,"Assert.assertEquals(""A"", columnNames.next());","Assert.assertEquals(""Ax"", columnNames.next());"
+commons-csv-test-5,writing the rules,commons-csv,test,1,deleted-line,src/test/java/org/apache/commons/csv/issues/JiraCsv203Test.java,80,"printer.printRecord(new Object[] { null, ""Hello"", null, ""World"" });",;
+commons-csv-test-6,writing the rules,commons-csv,test,2,expected,src/test/java/org/apache/commons/csv/CSVRecordTest.java,184,"assertTrue(map.containsKey(""second""));","assertTrue(map.containsKey(""secondx""));"
+commons-csv-test-7,writing the rules,commons-csv,test,1,expected,src/test/java/org/apache/commons/csv/CSVParserTest.java,600,"assertEquals(8, parser.getCurrentLineNumber());","assertEquals(9, parser.getCurrentLineNumber());"
+commons-csv-test-8,writing the rules,commons-csv,test,1,expected,src/test/java/org/apache/commons/csv/TokenMatchersTest.java,52,"assertTrue(hasContent(""content"").matches(token));","assertTrue(hasContent(""contentx"").matches(token));"
+commons-csv-environment-1,writing the rules,commons-csv,environment,1,commons-io jar missing at run time,,,,
+dayjs-app-1,writing the rules,dayjs,app,5,code change,src/plugin/utc/index.js,83,if (typeof input === 'string') {,if (!typeof input === 'string') {
+dayjs-app-2,writing the rules,dayjs,app,9,code change,src/plugin/isSameOrBefore/index.js,3,"return this.isSame(that, units) || this.isBefore(that, units)","return this.isSame(that, units) && this.isBefore(that, units)"
+dayjs-app-3,writing the rules,dayjs,app,2,code change,src/plugin/isLeapYear/index.js,4,return ((this.$y % 4 === 0) && (this.$y % 100 !== 0)) || (this.$y % 400 === 0),return ((this.$y % 4 === 0) && (this.$y % 100 === 0)) || (this.$y % 400 === 0)
+dayjs-app-4,writing the rules,dayjs,app,16,code change,src/plugin/preParsePostFormat/index.js,5,if (typeof cfg.date === 'string') {,if (typeof cfg.date !== 'string') {
+dayjs-app-5,writing the rules,dayjs,app,2,code change,src/plugin/pluralGetSet/index.js,5,"'milliseconds',","'millisecondsx',"
+dayjs-app-6,writing the rules,dayjs,app,5,code change,src/plugin/preParsePostFormat/index.js,34,const locale = this.$locale() || instance.$locale(),const locale = this.$locale() && instance.$locale()
+dayjs-app-7,writing the rules,dayjs,app,1,code change,src/plugin/badMutable/index.js,28,if (!preset) return this.$L,if (!!preset) return this.$L
+dayjs-app-8,writing the rules,dayjs,app,9,code change,src/plugin/isSameOrAfter/index.js,3,"return this.isSame(that, units) || this.isAfter(that, units)","return this.isSame(that, units) && this.isAfter(that, units)"
+dayjs-app-9,writing the rules,dayjs,app,45,code change,src/plugin/relativeTime/index.js,49,let abs = (o.rounding || Math.round)(Math.abs(result)),let abs = (o.rounding && Math.round)(Math.abs(result))
+dayjs-app-10,writing the rules,dayjs,app,2,code change,src/plugin/quarterOfYear/index.js,9,return Math.ceil((this.month() + 1) / 3),return Math.ceil((this.month() + 2) / 3)
+dayjs-test-1,writing the rules,dayjs,test,1,expected,test/plugin/timezone.test.js,365,expect(dayjs1.format()).toBe('2000-01-01T00:01:00Z'),expect(dayjs1.format()).toBe('2000-01-01T00:01:00Zx')
+dayjs-test-2,writing the rules,dayjs,test,1,call,test/plugin/isToday.test.js,8,MockDate.set(new Date()),MockDate.setNow(new Date())
+dayjs-test-3,writing the rules,dayjs,test,1,call,test/plugin/utc.test.js,267,"const momentJS = moment(time).utc(true).utcOffset(`-0${Math.abs(hoursOffset)}00`, true)","const momentJS = moment(time).utc(true).utcOffset(`-0${Math.absNow(hoursOffset)}00`, true)"
+dayjs-test-4,writing the rules,dayjs,test,3,call,test/plugin.test.js,20,MockDate.reset(),MockDate.resetNow()
+dayjs-test-5,writing the rules,dayjs,test,1,call,test/plugin/duration.test.js,114,expect(dayjs.isDuration(dayjs.duration())).toBe(true),expect(dayjs.isDurationNow(dayjs.duration())).toBe(true)
+dayjs-test-6,writing the rules,dayjs,test,1,expected,test/plugin/weekYear.test.js,47,expect(dResult).toBe(moment(day).locale('en-gb').weekYear()),expect(dResult).toBe(moment(day).locale('en-gbx').weekYear())
+dayjs-test-7,writing the rules,dayjs,test,1,expected,test/plugin/advancedFormat.test.js,66,expect(dayjs(d).format('Do')).toBe(moment(d).format('Do')),expect(dayjs(d).format('Do')).toBe(moment(d).format('Dox'))
+dayjs-test-8,writing the rules,dayjs,test,1,expected,test/plugin/isoWeek.test.js,92,expect(dayjs('20201225').isoWeekYear()).toBe(2020),expect(dayjs('20201225').isoWeekYear()).toBe(2021)
+dayjs-test-9,writing the rules,dayjs,test,1,call,test/plugin/calendar.test.js,97,sameElse: jest.fn(),sameElse: jest.fnNow()
+dayjs-test-10,writing the rules,dayjs,test,1,expected,test/plugin/minMax.test.js,53,"expect(dayjs.max(arg1, arg2, arg3, arg4).format())","expect(dayjs.max(arg1, arg2, arg3, arg5).format())"
+dayjs-environment-1,writing the rules,dayjs,environment,81,npm package mockdate not installed,,,,
+dayjs-environment-2,writing the rules,dayjs,environment,53,npm package moment not installed,,,,
+dayjs-environment-3,writing the rules,dayjs,environment,1,npm package moment-timezone not installed,,,,
+dayjs-environment-4,writing the rules,dayjs,environment,6,runner has TZ=America/Whitehorse,,,,
+express-app-1,score,express,app,3,code change,lib/view.js,110,for (var i = 0; i < roots.length && !path; i++) {,for (var i = 0; i <= roots.length && !path; i++) {
+express-app-2,score,express,app,1,code change,lib/request.js,386,if (!hostname) return [];,if (!hostname) return undefined;
+express-app-3,score,express,app,1,code change,lib/utils.js,165,if (typeof val === 'function') {,if (!typeof val === 'function') {
+express-app-4,score,express,app,2,code change,lib/view.js,185,return path;,return undefined;
+express-app-5,score,express,app,8,code change,lib/response.js,610,const name = filename !== undefined ? basename(filename) : undefined;,const name = filename === undefined ? basename(filename) : undefined;
+express-app-6,score,express,app,51,code change,lib/utils.js,133,if (typeof val === 'function') {,if (typeof val !== 'function') {
+express-app-7,score,express,app,45,code change,lib/view.js,176,if (stat && stat.isFile()) {,if (!stat && stat.isFile()) {
+express-app-8,score,express,app,1,code change,lib/response.js,905,if (typeof options === 'function') {,if (typeof options === 'functionx') {
+express-app-9,score,express,app,1,code change,lib/utils.js,207,if (typeof val === 'string') {,if (typeof val === 'stringx') {
+express-app-10,score,express,app,2,code change,lib/utils.js,170,case true:,case false:
+express-app-11,score,express,app,37,code change,lib/request.js,233,if (!queryparse) {,if (!!queryparse) {
+express-app-12,score,express,app,67,code change,lib/response.js,149,if (chunk === null) {,if (chunk !== null) {
+express-test-1,score,express,test,1,call,test/res.vary.js,59,"app.use(function (req, res) {","app.useNow(function (req, res) {"
+express-test-2,score,express,test,1,expected,test/app.engine.js,48,"assert.strictEqual(str, '<p>tobi</p>')","assert.strictEqual(str, '<p>tobi</p>x')"
+express-test-3,score,express,test,1,expected,test/app.route.js,20,".expect('post', done);",".expect('postx', done);"
+express-test-4,score,express,test,1,expected,test/res.cookie.js,112,".expect(200, done)",".expect(201, done)"
+express-test-5,score,express,test,1,expected,test/res.attachment.js,19,".expect('Content-Disposition', 'attachment', done);",".expect('Content-Disposition', 'attachmentx', done);"
+express-test-6,score,express,test,1,expected,test/req.protocol.js,77,".expect('http', done);",".expect('httpx', done);"
+express-test-7,score,express,test,1,expected,test/app.response.js,22,".expect('HEY', done);",".expect('HEYx', done);"
+express-test-8,score,express,test,1,expected,test/res.clearCookie.js,58,".expect('Set-Cookie', 'sid=; Path=/admin; Expires=Thu, 01 Jan 1970 00:00:00 GMT')",".expect('Set-Cookie', 'sid=; Path=/admin; Expires=Thu, 01 Jan 1970 00:00:00 GMTx')"
+express-test-9,score,express,test,1,expected,test/express.json.js,616,"test.expect(200, '{""name"":""论""}', done)","test.expect(200, '{""name"":""论x""}', done)"
+express-test-10,score,express,test,1,call,test/app.listen.js,56,"assert.strictEqual(count, 1)","assert.strictEqualNow(count, 1)"
+express-test-11,score,express,test,1,call,test/res.status.js,49,"app.use(function (req, res) {","app.useNow(function (req, res) {"
+express-test-12,score,express,test,1,call,test/app.all.js,29,"app.all('/*splat', function(req, res, next){","app.allNow('/*splat', function(req, res, next){"
+express-environment-1,score,express,environment,1,runner allows only 30 open files,,,,
+tinydb-app-1,score,tinydb,app,5,code change,tinydb/utils.py,117,self.cache.popitem(last=False),self.cache.popitem(last=True)
+tinydb-app-2,score,tinydb,app,5,code change,tinydb/middlewares.py,73,"return getattr(self.__dict__['storage'], name)",return None
+tinydb-app-3,score,tinydb,app,10,code change,tinydb/database.py,242,return self,return None
+tinydb-app-4,score,tinydb,app,4,code change,tinydb/table.py,390,if doc_id in doc_ids_set,if doc_id not in doc_ids_set
+tinydb-app-5,score,tinydb,app,2,code change,tinydb/operations.py,75,return transform,return None
+tinydb-app-6,score,tinydb,app,1,code change,tinydb/database.py,229,self._opened = False,self._opened = True
+tinydb-app-7,score,tinydb,app,1,code change,tinydb/queries.py,565,"lambda value: True,","lambda value: False,"
+tinydb-app-8,score,tinydb,app,185,code change,tinydb/database.py,127,if name in self._tables:,if name not in self._tables:
+tinydb-app-9,score,tinydb,app,63,code change,tinydb/storages.py,178,return self.memory,return None
+tinydb-app-10,score,tinydb,app,6,code change,tinydb/utils.py,76,return key in self.cache,return key not in self.cache
+tinydb-app-11,score,tinydb,app,4,code change,tinydb/operations.py,35,return transform,return None
+tinydb-app-12,score,tinydb,app,3,code change,tinydb/queries.py,474,return is_sequence(value) and any(cond(e) for e in value),return is_sequence(value) or any(cond(e) for e in value)
+tinydb-test-1,score,tinydb,test,1,call,tests/test_middlewares.py,36,storage.write(doc),storage.writeNow(doc)
+tinydb-test-2,score,tinydb,test,2,expected,tests/test_operations.py,12,assert db.get(where('char') == 'a')['int'] == 6,assert db.get(where('char') == 'a')['int'] == 7
+tinydb-test-3,score,tinydb,test,1,call,tests/test_queries.py,362,query = Query().followers.all(Query().name == 'don'),query = Query().followers.allNow(Query().name == 'don')
+tinydb-test-4,score,tinydb,test,2,call,tests/test_tinydb.py,16,db.drop_tables(),db.drop_tablesNow()
+tinydb-test-5,score,tinydb,test,2,expected,tests/test_tinydb.py,433,assert db.get(doc_id='1') is not None,assert db.get(doc_id='1x') is not None
+tinydb-test-6,score,tinydb,test,2,expected,tests/test_tables.py,41,assert table1.count(where('char') == 'a') == 1,assert table1.count(where('char') == 'a') == 2
+tinydb-test-7,score,tinydb,test,1,call,tests/test_storages.py,182,db.all(),db.allNow()
+tinydb-test-8,score,tinydb,test,1,call,tests/test_utils.py,57,"assert cache.get(""a"", ""default"") is None","assert cache.getNow(""a"", ""default"") is None"
+tinydb-test-9,score,tinydb,test,1,deleted-line,tests/test_queries.py,538,query = MyQueryClass().val.equal_double('42'),pass
+tinydb-test-10,score,tinydb,test,1,expected,tests/test_tinydb.py,257,assert db.count(where('int') == 3) == 0,assert db.count(where('int') == 3) == 1
+tinydb-test-11,score,tinydb,test,1,expected,tests/test_storages.py,68,assert get('A very long entry') == item,assert get('A very long entryx') == item
+tinydb-test-12,score,tinydb,test,1,call,tests/test_utils.py,157,with pytest.raises(TypeError):,with pytest.raisesNow(TypeError):
+tinydb-environment-1,score,tinydb,environment,84,runner disk is full,,,,
+pyjwt-app-1,score,pyjwt,app,2,code change,jwt/exceptions.py,79,"return f'Token is missing the ""{self.claim}"" claim'",return None
+pyjwt-app-2,score,pyjwt,app,1,code change,jwt/api_jws.py,406,effective_options = options if options is not None else self.options,effective_options = options if options is None else self.options
+pyjwt-app-3,score,pyjwt,app,2,code change,jwt/jwks_client.py,313,"return self.get_signing_key(header.get(""kid""))",return None
+pyjwt-app-4,score,pyjwt,app,163,code change,jwt/api_jws.py,341,if len(stripped) % 4 == 1 or any(,if len(stripped) % 4 != 1 or any(
+pyjwt-app-5,score,pyjwt,app,10,code change,jwt/jwk_set_cache.py,45,and time.monotonic(),or time.monotonic()
+pyjwt-app-6,score,pyjwt,app,5,code change,jwt/api_jwt.py,432,if payload.get(claim) is None:,if payload.get(claim) is not None:
+pyjwt-app-7,score,pyjwt,app,29,code change,jwt/jwk_set_cache.py,36,if self.jwk_set_with_timestamp is None or self.is_expired():,if self.jwk_set_with_timestamp is not None or self.is_expired():
+pyjwt-app-8,score,pyjwt,app,3,code change,jwt/api_jwt.py,46,if options is not None:,if options is None:
+pyjwt-app-9,score,pyjwt,app,24,code change,jwt/utils.py,46,if len(int_bytes) == 0:,if len(int_bytes) != 0:
+pyjwt-app-10,score,pyjwt,app,23,code change,jwt/jwk_set_cache.py,29,"if not isinstance(jwk_set, dict):","if isinstance(jwk_set, dict):"
+pyjwt-app-11,score,pyjwt,app,22,code change,jwt/utils.py,71,"return val.to_bytes(byte_length, ""big"", signed=False)","return val.to_bytes(byte_length, ""big"", signed=True)"
+pyjwt-app-12,score,pyjwt,app,1,code change,jwt/utils.py,41,if val < 0:,if val <= 0:
+pyjwt-test-1,score,pyjwt,test,1,deleted-line,tests/test_compressed_jwt.py,11,"zlib.decompress(decoded[""payload""], wbits=-15).decode(""utf-8"")",pass
+pyjwt-test-2,score,pyjwt,test,1,call,tests/test_api_jwt.py,599,"jwt.decode(jwt_message, secret, leeway=13, algorithms=[""HS256""])","jwt.decodeNow(jwt_message, secret, leeway=13, algorithms=[""HS256""])"
+pyjwt-test-3,score,pyjwt,test,1,call,tests/test_compressed_jwt.py,9,payload = json.loads(,payload = json.loadsNow(
+pyjwt-test-4,score,pyjwt,test,1,expected,tests/test_exceptions.py,7,"assert str(exc) == 'Token is missing the ""abc"" claim'","assert str(exc) == 'Token is missing the ""abcx"" claim'"
+pyjwt-test-5,score,pyjwt,test,1,call,tests/test_jwt.py,17,"decoded_payload = jwt.decode(jwt_message, secret, algorithms=[""HS256""])","decoded_payload = jwt.decodeNow(jwt_message, secret, algorithms=[""HS256""])"
+pyjwt-test-6,score,pyjwt,test,1,call,tests/test_api_jws.py,198,"jws.encode(payload, ""secret"", algorithm=""HS256"")","jws.encodeNow(payload, ""secret"", algorithm=""HS256"")"
+pyjwt-test-7,score,pyjwt,test,1,expected,tests/test_jwks_client.py,601,assert opener.open.call_count == 1,assert opener.open.call_count == 2
+pyjwt-test-8,score,pyjwt,test,1,deleted-line,tests/test_jwks_client.py,696,response.__exit__ = mock.Mock(),pass
+pyjwt-test-9,score,pyjwt,test,1,call,tests/test_api_jws.py,116,"jws.decode(jws_token, secret, algorithms=[""HS256""])","jws.decodeNow(jws_token, secret, algorithms=[""HS256""])"
+pyjwt-test-10,score,pyjwt,test,1,expected,tests/test_jwks_client.py,345,assert open_mock.call_count == 0,assert open_mock.call_count == 1
+pyjwt-test-11,score,pyjwt,test,1,deleted-line,tests/test_exceptions.py,5,"exc = MissingRequiredClaimError(""abc"")",pass
+pyjwt-test-12,score,pyjwt,test,1,deleted-line,tests/test_utils.py,46,force_bytes({})  # type: ignore[arg-type],pass
+pyjwt-environment-1,score,pyjwt,environment,12,key file tests/keys/testkey_rsa.pub not provided,,,,
+flask-app-1,score,flask,app,1,code change,src/flask/json/__init__.py,133,"return current_app.json.load(fp, **kwargs)",return None
+flask-app-2,score,flask,app,229,code change,src/flask/ctx.py,410,result = self.url_adapter.match(return_rule=True)  # type: ignore[union-attr],result = self.url_adapter.match(return_rule=False)  # type: ignore[union-attr]
+flask-app-3,score,flask,app,2,code change,src/flask/blueprints.py,94,if not self.has_static_folder:,if self.has_static_folder:
+flask-app-4,score,flask,app,232,code change,src/flask/testing.py,211,if args and isinstance(,if args or isinstance(
+flask-app-5,score,flask,app,1,code change,src/flask/json/tag.py,210,"return isinstance(value, datetime)",return None
+flask-app-6,score,flask,app,10,code change,src/flask/templating.py,160,"return _render(ctx, template, context)",return None
+flask-app-7,score,flask,app,2,code change,src/flask/helpers.py,124,"return update_wrapper(decorator, generator_or_function)  # type: ignore[arg-type]",return None
+flask-app-8,score,flask,app,1,code change,src/flask/wrappers.py,107,if self._max_form_memory_size is not None:,if self._max_form_memory_size is None:
+flask-app-9,score,flask,app,1,code change,src/flask/ctx.py,232,return (ctx := _cv_app.get(None)) is not None and ctx.has_request,return (ctx := _cv_app.get(None)) is None and ctx.has_request
+flask-app-10,score,flask,app,232,code change,src/flask/testing.py,200,return builder.get_request(),return None
+flask-app-11,score,flask,app,2,code change,src/flask/helpers.py,397,if not with_categories:,if with_categories:
+flask-app-12,score,flask,app,223,code change,src/flask/ctx.py,443,if self.url_adapter is not None:,if self.url_adapter is None:
+flask-test-1,score,flask,test,1,expected,tests/test_signals.py,45,"assert rv.data == b""<h1>43</h1>""","assert rv.data == b""<h1>43</h1>x"""
+flask-test-2,score,flask,test,1,expected,tests/test_json.py,346,"assert result == '""<p>test</p>""'","assert result == '""<p>test</p>x""'"
+flask-test-3,score,flask,test,1,expected,tests/test_appctx.py,132,"assert str(cleanup_stuff[0]) == ""dummy""","assert str(cleanup_stuff[0]) == ""dummyx"""
+flask-test-4,score,flask,test,1,expected,tests/test_views.py,114,assert rv.status_code == 405,assert rv.status_code == 406
+flask-test-5,score,flask,test,1,call,tests/test_signals.py,176,"rv = client.get(""/"")","rv = client.getNow(""/"")"
+flask-test-6,score,flask,test,1,call,tests/test_converters.py,11,"return value.split("","")","return value.splitNow("","")"
+flask-test-7,score,flask,test,1,call,tests/test_subclassing.py,18,"rv = app.test_client().get(""/"", errors_stream=out)","rv = app.test_clientNow().get(""/"", errors_stream=out)"
+flask-test-8,score,flask,test,1,expected,tests/test_blueprints.py,907,"assert client.get(""/parent/child/no"").data == b""Parent no""","assert client.get(""/parent/child/no"").data == b""Parent nox"""
+flask-test-9,score,flask,test,1,call,tests/test_session_interface.py,27,"response = app.test_client().get(""/"")","response = app.test_clientNow().get(""/"")"
+flask-test-10,score,flask,test,3,call,tests/test_json.py,163,return datetime.timedelta(),return datetime.timedeltaNow()
+flask-test-11,score,flask,test,1,deleted-line,tests/test_testing.py,305,"app = flask.Flask(__name__, subdomain_matching=True)",pass
+flask-test-12,score,flask,test,1,expected,tests/test_templating.py,174,"assert app.jinja_env.filters[""strrev""](""abcd"") == ""dcba""","assert app.jinja_env.filters[""strrev""](""abcd"") == ""dcbax"""
+path-to-regexp-app-1,score,path-to-regexp,app,11,code change,src/index.ts,549,"if (token.type !== ""text"") return result;","if (token.type === ""text"") return result;"
+path-to-regexp-app-2,score,path-to-regexp,app,11,code change,src/index.ts,207,"if (chars[index] === ""\\"") index++;","if (chars[index] !== ""\\"") index++;"
+path-to-regexp-app-3,score,path-to-regexp,app,206,code change,src/index.ts,432,for (let i = 1; i < m.length; i++) {,for (let i = 1; i < m.size; i++) {
+path-to-regexp-app-4,score,path-to-regexp,app,29,code change,src/index.ts,577,"if (token.type === ""param"") {","if (!token.type === ""param"") {"
+path-to-regexp-app-5,score,path-to-regexp,app,4,code change,src/index.ts,180,if (index === chars.length) {,if (index === chars.size) {
+path-to-regexp-app-6,score,path-to-regexp,app,21,code change,src/index.ts,179,"if (char === ""\\"") {","if (!char === ""\\"") {"
+path-to-regexp-app-7,score,path-to-regexp,app,2,code change,src/index.ts,330,if (missing.length === len) return value;,if (!missing.length === len) return value;
+path-to-regexp-app-8,score,path-to-regexp,app,18,code change,src/index.ts,611,if (trailing && !prefix.endsWith(delimiter)) {,if (!trailing && !prefix.endsWith(delimiter)) {
+path-to-regexp-app-9,score,path-to-regexp,app,63,code change,src/index.ts,427,if (!m) return false;,if (!m) return undefined;
+path-to-regexp-app-10,score,path-to-regexp,app,327,code change,src/index.ts,220,if (!name) {,if (!!name) {
+path-to-regexp-app-11,score,path-to-regexp,app,11,code change,src/index.ts,704,return name;,return undefined;
+path-to-regexp-app-12,score,path-to-regexp,app,125,code change,src/index.ts,542,return false;,return true;
+path-to-regexp-test-1,score,path-to-regexp,test,1,call,src/index.spec.ts,202,expect.hasAssertions();,expect.hasAssertionsNow();
+path-to-regexp-test-2,score,path-to-regexp,test,1,deleted-line,src/index.spec.ts,126,toPath();,;
+path-to-regexp-test-3,score,path-to-regexp,test,1,deleted-line,src/index.spec.ts,158,"toPath({ foo: [1, ""a""] as any });",;
+path-to-regexp-test-4,score,path-to-regexp,test,1,expected,src/index.spec.ts,64,"expect(() => parse(""/:/"")).toThrow(","expect(() => parse(""/:/x"")).toThrow("
+path-to-regexp-test-5,score,path-to-regexp,test,1,expected,src/index.spec.ts,70,"expect(() => parse(""/*/"")).toThrow(","expect(() => parse(""/*/x"")).toThrow("
+path-to-regexp-test-6,score,path-to-regexp,test,1,expected,src/index.spec.ts,33,"expect(error.originalPath).toBe(""/{:foo,"");","expect(error.originalPath).toBe(""/{:foo,x"");"
+path-to-regexp-test-7,score,path-to-regexp,test,11,deleted-line,src/index.spec.ts,236,"const data = parse(path, options);",;
+path-to-regexp-test-8,score,path-to-regexp,test,4,expected,src/index.spec.ts,273,"expect(path).toBe(`/${type === ""param"" ? "":"" : ""*""}${expected}`);","expect(path).toBe(`/${type === ""param"" ? "":"" : ""*x""}${expected}`);"
+path-to-regexp-test-9,score,path-to-regexp,test,1,deleted-line,src/index.spec.ts,150,"toPath({ foo: ""a"" });",;
+path-to-regexp-test-10,score,path-to-regexp,test,1,expected,src/index.spec.ts,173,"expect(() => pathToRegexp(""/:foo:bar"")).toThrow(","expect(() => pathToRegexp(""/:foo:barx"")).toThrow("
+path-to-regexp-test-11,score,path-to-regexp,test,1,expected,src/index.spec.ts,100,"expect(() => parse(""/foo/*bar\\"")).toThrow(","expect(() => parse(""/foo/*bar\\x"")).toThrow("
+path-to-regexp-test-12,score,path-to-regexp,test,8,deleted-line,src/index.spec.ts,271,"const params = { foo: type === ""param"" ? ""value"" : [""value"", ""more""] };",;
+todomvc-app-1,score,todomvc,app,17,code change,src/todo/components/footer.jsx,16,"<footer className=""footer"" data-testid=""footer"" hidden={todos.length === 0}>","<footer className=""footer"" data-testid=""footer"" hidden={todos.length !== 0}>"
+todomvc-app-2,score,todomvc,app,2,code change,src/todo/components/input.jsx,24,"if (!editing) e.target.value = """";","if (!!editing) e.target.value = """";"
+todomvc-app-3,score,todomvc,app,1,code change,src/todo/components/item.jsx,27,if (newTitle.length === 0) removeItem();,if (newTitle.size === 0) removeItem();
+todomvc-app-4,score,todomvc,app,20,code change,src/todo/reducer.js,48,"return state.concat({ id: nanoid(), title: action.payload.title, completed: false });",return undefined;
+todomvc-app-5,score,todomvc,app,2,code change,src/todo/components/input.jsx,15,"if (e.key === ""Escape"" && onCancel) onCancel();","if (e.key !== ""Escape"" && onCancel) onCancel();"
+todomvc-app-6,score,todomvc,app,23,code change,src/todo/components/input.jsx,20,if (!editing && value.length === 0) return;,if (!editing && value.length !== 0) return;
+todomvc-app-7,score,todomvc,app,2,code change,src/todo/reducer.js,58,"return state.map((todo) => (todo.completed !== action.payload.completed ? { ...todo, completed: action.payload.completed } : todo));","return state.map((todo) => (todo.completed === action.payload.completed ? { ...todo, completed: action.payload.completed } : todo));"
+todomvc-app-8,score,todomvc,app,5,code change,src/todo/reducer.js,54,"return state.map((todo) => (todo.id === action.payload.id ? { ...todo, completed: !todo.completed } : todo));",return undefined;
+todomvc-app-9,score,todomvc,app,3,code change,src/todo/reducer.js,52,return state.filter((todo) => todo.id !== action.payload.id);,return state.filter((todo) => todo.id === action.payload.id);
+todomvc-app-10,score,todomvc,app,20,code change,src/todo/components/input.jsx,16,"if (e.key !== ""Enter"") return;","if (e.key === ""Enter"") return;"
+todomvc-app-11,score,todomvc,app,3,code change,src/todo/components/item.jsx,26,setIsWritable(false);,setIsWritable(true);
+todomvc-app-12,score,todomvc,app,1,code change,src/todo/components/main.jsx,14,"if (route === ""/active"")","if (!route === ""/active"")"
+todomvc-test-1,score,todomvc,test,1,call,tests/todo-creation/add-single-todo.spec.ts,15,"await expect(page.getByRole('textbox', { name: 'What needs to be done?' })).toHaveValue('Buy groceries');","await expect(page.getByRoleNow('textbox', { name: 'What needs to be done?' })).toHaveValue('Buy groceries');"
+todomvc-test-2,score,todomvc,test,1,locator,tests/adding-todos/should-trim-whitespace-from-new-todo.spec.ts,10,"await page.getByRole('textbox', { name: 'What needs to be done?' }).press('Enter');","await page.getByRole('textbox', { name: 'Old What needs to be done?' }).press('Enter');"
+todomvc-test-3,score,todomvc,test,1,expected,tests/todo-creation/add-single-todo.spec.ts,30,"await expect(page.getByRole('checkbox', { name: 'Toggle Todo' })).not.toBeChecked();","await expect(page.getByRole('checkbox', { name: 'Toggle Todox' })).not.toBeChecked();"
+todomvc-test-4,score,todomvc,test,1,locator,tests/deleting-todos/should-clear-all-completed-todos.spec.ts,29,"await page.getByRole('button', { name: 'Clear completed' }).click();","await page.getByRole('button', { name: 'Old Clear completed' }).click();"
+todomvc-test-5,score,todomvc,test,1,expected,tests/completing-todos/should-toggle-all-todos-complete.spec.ts,19,await expect(page.getByText('Task 2')).toBeVisible();,await expect(page.getByText('Task 2x')).toBeVisible();
+todomvc-test-6,score,todomvc,test,1,expected,tests/editing-todos/should-trim-whitespace-when-editing.spec.ts,19,"await expect(page.getByRole('textbox', { name: 'Edit' })).toHaveValue('   Edited task   ');","await expect(page.getByRole('textbox', { name: 'Edit' })).toHaveValue('   Edited task   x');"
+todomvc-test-7,score,todomvc,test,1,expected,tests/editing-todos/should-edit-todo-by-double-clicking.spec.ts,16,"await expect(page.getByRole('textbox', { name: 'Edit' })).toHaveValue('Buy milk');","await expect(page.getByRole('textbox', { name: 'Edit' })).toHaveValue('Buy milkx');"
+todomvc-test-8,score,todomvc,test,1,locator,tests/todo-creation/prevent-empty-todo.spec.ts,21,"await expect(page.getByRole('textbox', { name: 'What needs to be done?' })).toHaveValue('');","await expect(page.getByRole('textbox', { name: 'Old What needs to be done?' })).toHaveValue('');"
+todomvc-test-9,score,todomvc,test,1,expected,tests/completing-todos/should-complete-single-todo.spec.ts,20,"await expect(page.getByRole('checkbox', { name: 'Toggle Todo' })).toBeChecked();","await expect(page.getByRole('checkbox', { name: 'Toggle Todox' })).toBeChecked();"
+todomvc-test-10,score,todomvc,test,1,expected,tests/completing-todos/should-toggle-all-todos-complete.spec.ts,28,"await expect(page.getByRole('button', { name: 'Clear completed' })).toBeVisible();","await expect(page.getByRole('button', { name: 'Clear completedx' })).toBeVisible();"
+todomvc-test-11,score,todomvc,test,1,expected,tests/editing-todos/should-trim-whitespace-when-editing.spec.ts,12,await expect(page.getByText('Original task')).toBeVisible();,await expect(page.getByText('Original taskx')).toBeVisible();
+todomvc-test-12,score,todomvc,test,1,locator,tests/completing-todos/should-toggle-all-todos-complete.spec.ts,24,"await page.getByRole('checkbox', { name: '❯Mark all as complete' }).click();","await page.getByRole('checkbox', { name: 'Old ❯Mark all as complete' }).click();"
+todomvc-environment-1,score,todomvc,environment,24,app server not running,,,,
+todomvc-environment-2,score,todomvc,environment,23,gateway answers 503,,,,
+todomvc-environment-3,score,todomvc,environment,23,gateway answers 502,,,,
+todomvc-environment-4,score,todomvc,environment,23,script and style files missing from the deployment,,,,
+todomvc-environment-5,score,todomvc,environment,24,host name does not resolve,,,,
+todomvc-environment-6,score,todomvc,environment,24,browser not installed,,,,
+todomvc-environment-7,score,todomvc,environment,24,browser is missing a system library,,,,
+axios-app-1,score,axios,app,1,code change,lib/core/setFormDataHeaders.js,22,"Object.entries(formHeaders || {}).forEach(([key, val]) => {","Object.entries(formHeaders && {}).forEach(([key, val]) => {"
+axios-app-2,score,axios,app,2,code change,lib/core/createMultipartBody.js,28,"return formDataToBlob(form, Blob, limit, limitError, boundary);",return undefined;
+axios-app-3,score,axios,app,22,code change,lib/helpers/AxiosURLSearchParams.js,38,"params && toFormData(params, this, options);","params || toFormData(params, this, options);"
+axios-app-4,score,axios,app,8,code change,lib/helpers/composeSignals.js,8,if (!timeout && !signals.length) {,if (!timeout && !signals.size) {
+axios-app-5,score,axios,app,8,code change,lib/helpers/resolveConfig.js,59,"utils.hasOwnProp(transitional, 'encodeBasicAuthUsername') &&","utils.hasOwnProp(transitional, 'encodeBasicAuthUsername') ||"
+axios-app-6,score,axios,app,27,code change,lib/helpers/buildURL.js,65,url += (url.indexOf('?') === -1 ? '?' : '&') + serializedParams;,url += (url.indexOf('?') !== -1 ? '?' : '&') + serializedParams;
+axios-app-7,score,axios,app,15,code change,lib/core/mergeConfig.js,88,if (utils.isPlainObject(target) && utils.isPlainObject(source)) {,if (utils.isPlainObject(target) || utils.isPlainObject(source)) {
+axios-app-8,score,axios,app,10,code change,lib/core/Axios.js,89,if (typeof dummyStack === 'string') {,if (typeof dummyStack === 'stringx') {
+axios-app-9,score,axios,app,39,code change,lib/core/buildFullPath.js,73,"return combineURLs(baseURL, requestedURL);",return undefined;
+axios-app-10,score,axios,app,6,code change,lib/core/assertParamsAcyclic.js,13,if (!utils.isPlainObject(value) && !utils.isArray(value)) continue;,if (!utils.isPlainObject(value) || !utils.isArray(value)) continue;
+axios-app-11,score,axios,app,3,code change,lib/core/dispatchRequest.js,80,"if (['post', 'put', 'patch'].indexOf(config.method) !== -1) {","if (['post', 'put', 'patch'].indexOf(config.method) === -1) {"
+axios-app-12,score,axios,app,10,code change,lib/core/Axios.js,92,stack = firstNewlineIndex === -1 ? '' : dummyStack.slice(firstNewlineIndex + 1);,stack = firstNewlineIndex !== -1 ? '' : dummyStack.slice(firstNewlineIndex + 1);
+axios-test-1,score,axios,test,1,expected,tests/unit/adapters/fetch.test.js,1420,"assert.strictEqual(headers.get('foo'), 'bar');","assert.strictEqual(headers.get('foo'), 'barx');"
+axios-test-2,score,axios,test,1,call,tests/unit/helpers/AxiosTransformStream.test.js,45,"assert.deepStrictEqual(result.chunks, [16, 4]);","assert.deepStrictEqualNow(result.chunks, [16, 4]);"
+axios-test-3,score,axios,test,1,deleted-line,tests/unit/core/mergeConfig.test.js,46,"const merged = mergeConfig(localDefaults, {});",;
+axios-test-4,score,axios,test,1,call,tests/unit/helpers/cookies.test.js,11,"assert.strictEqual(await result, null);","assert.strictEqualNow(await result, null);"
+axios-test-5,score,axios,test,4,call,tests/unit/core/Axios.test.js,262,manager.use(removed);,manager.useNow(removed);
+axios-test-6,score,axios,test,1,call,tests/unit/core/AxiosError.test.js,1506,const json = error.toJSON();,const json = error.toJSONNow();
+axios-test-7,score,axios,test,1,call,tests/unit/helpers/indexedFormFields.test.js,96,"var values = Object.create(prototype, {","var values = Object.createNow(prototype, {"
+axios-test-8,score,axios,test,1,deleted-line,tests/unit/helpers/buildURL.test.js,71,const capturedThis = [];,;
+axios-test-9,score,axios,test,1,expected,tests/unit/adapters/fetch.test.js,1804,"assert.strictEqual(data, 'test');","assert.strictEqual(data, 'testx');"
+axios-test-10,score,axios,test,1,call,tests/unit/helpers/resolveConfig.test.js,249,"assert.strictEqual(config.url, '/foo?value=a+b');","assert.strictEqualNow(config.url, '/foo?value=a+b');"
+axios-test-11,score,axios,test,1,expected,tests/unit/helpers/proxyFromEnv.test.js,317,"assert.strictEqual(response.data, 'target');","assert.strictEqual(response.data, 'targetx');"
+axios-test-12,score,axios,test,1,expected,tests/unit/helpers/trackStream.test.js,79,"expect(chunks).toEqual([[1, 2], [3], [4]]);","expect(chunks).toEqual([[1, 2], [3], [5]]);"
+axios-environment-1,score,axios,environment,25,npm package form-data not installed,,,,
+axios-environment-2,score,axios,environment,9,npm package follow-redirects not installed,,,,
+axios-environment-3,score,axios,environment,1,npm package abortcontroller-polyfill not installed,,,,
+axios-environment-4,score,axios,environment,63,"runner has no network, not even localhost",,,,
+commons-cli-app-1,score,commons-cli,app,23,code change,src/main/java/org/apache/commons/cli/DefaultParser.java,749,if (stripLeadingAndTrailingQuotes == null || stripLeadingAndTrailingQuotes) {,if (stripLeadingAndTrailingQuotes != null || stripLeadingAndTrailingQuotes) {
+commons-cli-app-2,score,commons-cli,app,1,code change,src/main/java/org/apache/commons/cli/HelpFormatter.java,212,"buff.append(option.getOpt() == null ? longOptSeparator : "" "");","buff.append(option.getOpt() != null ? longOptSeparator : "" "");"
+commons-cli-app-3,score,commons-cli,app,74,code change,src/main/java/org/apache/commons/cli/DefaultParser.java,710,if (arguments != null) {,if (arguments == null) {
+commons-cli-app-4,score,commons-cli,app,41,code change,src/main/java/org/apache/commons/cli/Option.java,405,return (hasArg() || hasArgs() || hasOptionalArg()) && (argCount <= 0 || values.size() < argCount);,return (hasArg() || hasArgs() || hasOptionalArg()) && (argCount <= 0 || values.size() <= argCount);
+commons-cli-app-5,score,commons-cli,app,20,code change,src/main/java/org/apache/commons/cli/HelpFormatter.java,803,if (!firstLine) {,if (firstLine) {
+commons-cli-app-6,score,commons-cli,app,4,code change,src/main/java/org/apache/commons/cli/GnuParser.java,49,boolean eatTheRest = false;,boolean eatTheRest = true;
+commons-cli-app-7,score,commons-cli,app,12,code change,src/main/java/org/apache/commons/cli/OptionValidator.java,76,if (!isValidChar(ch)) {,if (isValidChar(ch)) {
+commons-cli-app-8,score,commons-cli,app,9,code change,src/main/java/org/apache/commons/cli/PatternOptionBuilder.java,165,if (!isValueCode(ch)) {,if (isValueCode(ch)) {
+commons-cli-app-9,score,commons-cli,app,10,code change,src/main/java/org/apache/commons/cli/MissingOptionException.java,38,"buf.append(missingOptions.size() == 1 ? """" : ""s"");","buf.append(missingOptions.size() != 1 ? """" : ""s"");"
+commons-cli-app-10,score,commons-cli,app,4,code change,src/main/java/org/apache/commons/cli/TypeHandler.java,94,if (str.indexOf('.') != -1) {,if (str.indexOf('.') == -1) {
+commons-cli-app-11,score,commons-cli,app,3,code change,src/main/java/org/apache/commons/cli/Parser.java,181,eatTheRest = true;,eatTheRest = false;
+commons-cli-app-12,score,commons-cli,app,10,code change,src/main/java/org/apache/commons/cli/Parser.java,310,if (opt.getValues() == null || opt.getValues().length == 0) {,if (opt.getValues() != null || opt.getValues().length == 0) {
+commons-cli-test-1,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/CommandLineTest.java,39,"assertEquals(""bar"", cmd.getArgList().get(1));","assertEquals(""bar"", cmd.getArgList().get(2));"
+commons-cli-test-2,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/OptionGroupTest.java,159,"assertEquals(""selected option"", ""f"", e.getOptionGroup().getSelected());","assertEquals(""selected option"", ""fx"", e.getOptionGroup().getSelected());"
+commons-cli-test-3,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/OptionBuilderTest.java,185,"assertEquals(""dimple option"", simple.getLongOpt());","assertEquals(""dimple optionx"", simple.getLongOpt());"
+commons-cli-test-4,score,commons-cli,test,4,deleted-line,src/test/java/org/apache/commons/cli/bug/BugCLI162Test.java,114,sw = new StringWriter();,;
+commons-cli-test-5,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/bug/BugCLI13Test.java,50,"assertEquals(""true"", commandLine.getOptionValue(debugOpt));","assertEquals(""truex"", commandLine.getOptionValue(debugOpt));"
+commons-cli-test-6,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/ArgumentIsOptionTest.java,56,"assertEquals(""Confirm arg of -attr"", ""p"", cl.getOptionValue(""attr""));","assertEquals(""Confirm arg of -attr"", ""p"", cl.getOptionValue(""attrx""));"
+commons-cli-test-7,score,commons-cli,test,1,deleted-line,src/test/java/org/apache/commons/cli/bug/BugCLI162Test.java,310,commandLineOptions.addOptionGroup(modesOptionGroup);,;
+commons-cli-test-8,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/OptionGroupTest.java,96,"assertTrue(""Confirm -f is set"", cl.hasOption(""f""));","assertTrue(""Confirm -f is set"", cl.hasOption(""fx""));"
+commons-cli-test-9,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/ValueTest.java,203,"assertTrue(cmd.hasOption(opts.getOption(""e"")));","assertTrue(cmd.hasOption(opts.getOption(""ex"")));"
+commons-cli-test-10,score,commons-cli,test,23,deleted-line,src/test/java/org/apache/commons/cli/PosixParserTest.java,32,super.setUp();,;
+commons-cli-test-11,score,commons-cli,test,1,deleted-line,src/test/java/org/apache/commons/cli/DisablePartialMatchingTest.java,32,"options.addOption(new Option(""d"", ""debug"", false, ""Turn on debug.""));",;
+commons-cli-test-12,score,commons-cli,test,1,expected,src/test/java/org/apache/commons/cli/bug/BugCLI71Test.java,67,"assertEquals(""a"", line.getOptionValue('k', ""a""));","assertEquals(""a"", line.getOptionValue('k', ""ax""));"
