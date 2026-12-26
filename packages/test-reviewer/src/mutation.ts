@@ -41,7 +41,12 @@ export function runStryker(cwd: string, configFile?: string): string {
   const started = Date.now();
   const args = [bin, 'run', ...(configFile ? [configFile] : []), '--reporters', 'json'];
   // Progress goes to stderr so that --format json stays parseable.
-  const run = spawnSync(process.execPath, args, { cwd, stdio: ['ignore', 2, 2] });
+  const run = spawnSync(process.execPath, args, {
+    cwd,
+    stdio: ['ignore', 2, 2],
+    // Otherwise every planted bug adds its own test summary to the GitHub job page.
+    env: { ...process.env, GITHUB_STEP_SUMMARY: '' },
+  });
   const report = join(cwd, 'reports/mutation/mutation.json');
   if (!existsSync(report) || statSync(report).mtimeMs < started - 1000) {
     throw new Error(`StrykerJS wrote no report to ${report} (exit code ${run.status})`);
