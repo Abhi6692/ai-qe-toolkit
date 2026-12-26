@@ -26,7 +26,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - name: Check that the committed bundle is up to date
-        run: git -c core.fileMode=false diff --exit-code -- packages/test-reviewer/dist
+        run: git -c core.fileMode=false diff --exit-code -- packages/*/dist
       - run: npm test
       - run: npm run demo:tests
 
@@ -46,3 +46,30 @@ jobs:
           path: examples/shop/tests/ai-written
       - name: Mutation scores for both demo suites
         run: npm run demo:mutation
+
+  bug-reports:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run the failing demo tests and write a report for each
+        run: npm run demo:bugs
+      - name: Check that all three planted bugs were reported and no password leaked
+        working-directory: examples/shop-e2e/bug-reports
+        run: |
+          test "$(ls *.md | wc -l)" -eq 3
+          grep -q 'POST /api/orders returns 500' *.md
+          grep -q 'shows "₹240" instead of "₹225"' *.md
+          grep -q 'wishlist is not defined' *.md
+          if grep -rE 'correct-horse|demo-session-token' .; then echo 'A secret leaked into a report'; exit 1; fi
+          for f in *.md; do cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+      - uses: actions/upload-artifact@v5
+        with:
+          name: bug-reports
+          path: examples/shop-e2e/bug-reports
