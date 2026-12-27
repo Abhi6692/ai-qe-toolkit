@@ -12,6 +12,7 @@
 | [Bug Report Writer](#bug-report-writer) | Turns a Playwright trace into a bug report, with secrets hidden | `/ai-qe-toolkit:write-bug` |
 | [CI Failure Triage](#ci-failure-triage) | Sorts a red build into app, test and environment problems | `/ai-qe-toolkit:triage-ci` |
 | [Story to Tests](#story-to-tests) | Finds every rule in a user story, and the ones no test covers | `/ai-qe-toolkit:story-to-tests` |
+| [API Tester](#api-tester) | Tests a running API against its OpenAPI spec | `/ai-qe-toolkit:test-api` |
 
 ## AI Test Reviewer
 
@@ -294,6 +295,54 @@ These are reference texts, not user stories, so your result will differ. The spl
 - "Covered" means that a test points to the rule and tries its limits. It does not prove that the test would catch the bug.
 - It can't see rules the story leaves out.
 
+## API Tester
+
+Your OpenAPI spec says what the API should do. This checks whether it does: limits, missing and wrong fields, unknown ids, missing logins and the format of every answer.
+
+```bash
+node ai-qe-toolkit/packages/api-tester/dist/cli.mjs openapi.yaml --url http://localhost:3000 --auth "Bearer <token>"
+```
+
+This is real output from the demo API in `examples/orders-api`, which has four planted bugs (`npm run demo:api`), shortened:
+
+```text
+Tested 4 of 4 operations with 42 requests: 4 bugs, 0 questions, 0 gaps in the spec
+
+  CRITICAL DELETE /orders/{orderId} works without a login
+  HIGH     POST /orders crashes (500) with couponCode set to 13 characters, one over the maximum
+  MEDIUM   GET /orders/{orderId} answers 200 in a different format than the spec: the body must have required property 'createdAt'
+  MEDIUM   POST /orders accepts quantity set to 0, under the minimum
+```
+
+**It sends a normal request first,** then changes one thing at a time. If the normal request is refused, it says "not tested" instead of blaming the API for everything after it. It finds real ids by creating or listing items, and fills in query values, headers, forms and file uploads.
+
+**It separates** bugs from questions (the API or the spec may be wrong) and gaps in the spec, such as a status code nobody wrote down.
+
+**It sends real requests, so use a test system.** On a local address it creates data, and changes and deletes only what it created. Anywhere else it only reads, unless you add `--allow-changes`. If your local API uses a shared database, that data counts too.
+
+**In Claude Code**, `/ai-qe-toolkit:test-api openapi.yaml http://localhost:3000` checks each finding against your code and tries business rules that a spec can't hold. The command line uses no AI. `--out` writes Markdown, JUnit XML and JSON, and `--fail-on high` makes a CI step fail.
+
+### How accurate is the tester?
+
+I planted bugs in nine public sample APIs that the tool had never seen, one at a time: a limit that is not checked, a crash, a missing field, an open login. Then I ran it on the same APIs with nothing planted.
+
+| | Planted bugs found |
+|---|---|
+| My older [api-test-agent](https://github.com/Abhi6692/api-test-agent) | 81 of 199 (41%) |
+| This tool | **157 of 199 (79%)** |
+
+On the unbroken APIs it reported five bugs. Four were real and one was a false alarm. Two earlier rounds, on 55 other APIs, found 84% and 66%, and the second had 19 false alarms, which led to fixes.
+
+**Expect lower numbers on your own API.** These are small sample apps, and planted bugs are simpler than real ones. [How it was measured, what went wrong, and what it doesn't show](packages/api-tester/accuracy/README.md).
+
+### Limits of the API Tester
+
+- OpenAPI 3.0 and 3.1, as one file. Swagger 2 has to be converted first.
+- It only knows what the spec says. A wrong total in the right format looks fine.
+- If the spec is wrong, the finding is too. A public page that the spec marks as private is reported as "works without a login".
+- It tests one request at a time: no load, no race conditions, no attacks.
+- If it can't find or create an id, give it one with `--param orderId=...`. The report lists what was not tested.
+
 ## Limits of the reviewer
 
 - JavaScript and TypeScript only. Java and Python are not supported.
@@ -308,21 +357,24 @@ These are reference texts, not user stories, so your result will differ. The spl
 - [x] **v0.2** Bug Report Writer
 - [x] **v0.3** CI Failure Triage, with a published accuracy score
 - [x] **v0.4** Story to Tests
-- [ ] **v0.5** [api-test-agent](https://github.com/Abhi6692/api-test-agent) and [llm-eval-harness](https://github.com/Abhi6692/llm-eval-harness)
+- [x] **v0.5** API Tester
+- [ ] **v0.6** [llm-eval-harness](https://github.com/Abhi6692/llm-eval-harness)
 
 ## Development
 
 ```bash
 npm install
-npm test                 # tests for all four tools
+npm test                 # tests for all five tools
 npm run demo             # review the weak demo suite
 npm run demo:mutation    # mutation scores for both suites
 npm run demo:bugs        # failing Playwright tests, then a bug report for each
 npm run demo:triage      # triage the sample failed build
 npm run demo:story       # find the gaps in the sample test cases
+npm run demo:api         # test the demo API, with and without its bugs
 npm run accuracy         # how often the triage is right
 npm run accuracy:limits  # how often limits in a sentence are read right
+npm run accuracy:api     # plant 46 bugs in the demo API and count what is found
 npm run build            # rebuild packages/*/dist (commit the result)
 ```
 
-MIT © Abhishek Sarkar. The bundled tools include [@babel/parser](https://github.com/babel/babel), [fflate](https://github.com/101arrowz/fflate) and [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) (all MIT).
+MIT © Abhishek Sarkar. The bundled tools include [@babel/parser](https://github.com/babel/babel), [fflate](https://github.com/101arrowz/fflate) and [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) (all MIT), and the API Tester's [packages](packages/api-tester/THIRD_PARTY_LICENSES.txt).
