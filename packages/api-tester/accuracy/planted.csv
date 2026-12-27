@@ -1,0 +1,808 @@
+round,api,bug,operation,field,found,found_by_older_tool
+1,apiflask-auth-apikey_auth,unknown id answers 200,POST /apikey/{id},,no,yes
+1,apiflask-auth-apikey_auth,no login check,GET /name,,yes,yes
+1,apiflask-auth-apikey_auth,unknown id crashes,POST /apikey/{id},,yes,yes
+1,apiflask-auth-basic_auth,no login check,GET /,,yes,yes
+1,apiflask-auth-token_auth,no login check,GET /name,,yes,yes
+1,apiflask-auth-token_auth,unknown id crashes,POST /token/{id},,yes,yes
+1,apiflask-auth-token_auth,unknown id answers 200,POST /token/{id},,no,yes
+1,apiflask-base_response-marshmallow,required field not checked,POST /pets,category,yes,yes
+1,apiflask-base_response-marshmallow,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-base_response-marshmallow,list of values not checked,PATCH /pets/{pet_id},category,yes,no
+1,apiflask-base_response-marshmallow,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-base_response-marshmallow,crash over the maximum,PATCH /pets/{pet_id},name,yes,no
+1,apiflask-base_response-marshmallow,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-base_response-marshmallow,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-base_response-marshmallow,unknown id crashes,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-base_response-marshmallow,required field not checked,POST /pets,name,yes,yes
+1,apiflask-base_response-marshmallow,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-base_response-marshmallow,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-base_response-marshmallow,maximum not checked,PATCH /pets/{pet_id},name,yes,no
+1,apiflask-base_response-marshmallow,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-base_response-marshmallow,maximum off by one,PATCH /pets/{pet_id},name,yes,no
+1,apiflask-base_response-marshmallow,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-base_response-marshmallow,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-base_response-pydantic,field missing in the answer,GET /,data,yes,yes
+1,apiflask-base_response-pydantic,wrong type in the answer,POST /pets,code,yes,yes
+1,apiflask-base_response-pydantic,required field not checked,PATCH /pets/{pet_id},category,no,no
+1,apiflask-base_response-pydantic,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-base_response-pydantic,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-base_response-pydantic,minimum not checked,POST /pets,name,yes,yes
+1,apiflask-base_response-pydantic,maximum not checked,PATCH /pets/{pet_id},name,no,no
+1,apiflask-base_response-pydantic,crash over the maximum,PATCH /pets/{pet_id},name,no,no
+1,apiflask-base_response-pydantic,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-base_response-pydantic,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-base_response-pydantic,unknown id crashes,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-base_response-pydantic,field missing in the answer,PATCH /pets/{pet_id},data,no,no
+1,apiflask-base_response-pydantic,wrong type in the answer,GET /pets,code,yes,yes
+1,apiflask-base_response-pydantic,required field not checked,POST /pets,name,yes,yes
+1,apiflask-base_response-pydantic,crash when a field is missing,PATCH /pets/{pet_id},name,yes,no
+1,apiflask-base_response-pydantic,list of values not checked,PATCH /pets/{pet_id},category,no,no
+1,apiflask-base_response-pydantic,minimum not checked,PATCH /pets/{pet_id},name,no,no
+1,apiflask-base_response-pydantic,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-base_response-pydantic,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-base_response-pydantic,maximum off by one,PATCH /pets/{pet_id},name,no,no
+1,apiflask-base_response-pydantic,unknown id answers 200,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-base_response-pydantic,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-basic,required field not checked,POST /pets,category,yes,yes
+1,apiflask-basic,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-basic,list of values not checked,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-basic,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-basic,crash over the maximum,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-basic,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-basic,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-basic,unknown id crashes,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-basic,required field not checked,POST /pets,name,yes,yes
+1,apiflask-basic,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-basic,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-basic,maximum not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-basic,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-basic,maximum off by one,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-basic,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-basic,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-blueprint_tags,required field not checked,POST /pets,category,yes,yes
+1,apiflask-blueprint_tags,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-blueprint_tags,list of values not checked,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-blueprint_tags,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-blueprint_tags,crash over the maximum,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-blueprint_tags,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-blueprint_tags,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-blueprint_tags,unknown id crashes,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-blueprint_tags,required field not checked,POST /pets,name,yes,yes
+1,apiflask-blueprint_tags,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-blueprint_tags,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-blueprint_tags,maximum not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-blueprint_tags,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-blueprint_tags,maximum off by one,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-blueprint_tags,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-blueprint_tags,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-cbv,required field not checked,POST /pets,category,yes,yes
+1,apiflask-cbv,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-cbv,list of values not checked,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-cbv,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-cbv,crash over the maximum,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-cbv,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-cbv,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-cbv,unknown id crashes,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-cbv,required field not checked,POST /pets,name,yes,yes
+1,apiflask-cbv,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-cbv,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-cbv,maximum not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-cbv,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-cbv,maximum off by one,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-cbv,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-cbv,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-dataclass,field missing in the answer,GET /pets,category,yes,yes
+1,apiflask-dataclass,wrong type in the answer,GET /pets,category,yes,yes
+1,apiflask-dataclass,required field not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-dataclass,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-dataclass,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-dataclass,minimum not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-dataclass,maximum not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-dataclass,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-dataclass,maximum off by one,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-dataclass,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-dataclass,unknown id crashes,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-dataclass,field missing in the answer,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-dataclass,wrong type in the answer,GET /pets/{pet_id},name,yes,yes
+1,apiflask-dataclass,required field not checked,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-dataclass,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-dataclass,list of values not checked,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-dataclass,minimum not checked,POST /pets,name,yes,yes
+1,apiflask-dataclass,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-dataclass,crash over the maximum,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-dataclass,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-dataclass,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-dataclass,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-orm,required field not checked,POST /pets,category,yes,yes
+1,apiflask-orm,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-orm,list of values not checked,PATCH /pets/{pet_id},category,yes,yes
+1,apiflask-orm,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-orm,crash over the maximum,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-orm,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-orm,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-orm,unknown id crashes,PATCH /pets/{pet_id},,yes,yes
+1,apiflask-orm,required field not checked,POST /pets,name,yes,yes
+1,apiflask-orm,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-orm,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-orm,maximum not checked,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-orm,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-orm,maximum off by one,PATCH /pets/{pet_id},name,yes,yes
+1,apiflask-orm,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-orm,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-pagination-marshmallow,type not checked,GET /pets,page,yes,no
+1,apiflask-pagination-marshmallow,maximum not checked,GET /pets,per_page,yes,no
+1,apiflask-pagination-marshmallow,maximum off by one,GET /pets,per_page,yes,no
+1,apiflask-pagination-marshmallow,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-pagination-marshmallow,type not checked,GET /pets,per_page,yes,no
+1,apiflask-pagination-marshmallow,crash over the maximum,GET /pets,per_page,yes,no
+1,apiflask-pagination-marshmallow,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-pagination-pydantic,type not checked,GET /pets,page,yes,no
+1,apiflask-pagination-pydantic,maximum not checked,GET /pets,per_page,yes,no
+1,apiflask-pagination-pydantic,maximum off by one,GET /pets,per_page,yes,no
+1,apiflask-pagination-pydantic,field missing in the answer,GET /pets/{pet_id},id,yes,no
+1,apiflask-pagination-pydantic,wrong type in the answer,GET /pets/{pet_id},name,yes,no
+1,apiflask-pagination-pydantic,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,apiflask-pagination-pydantic,type not checked,GET /pets,per_page,yes,no
+1,apiflask-pagination-pydantic,crash over the maximum,GET /pets,per_page,yes,no
+1,apiflask-pagination-pydantic,field missing in the answer,GET /pets,pagination,yes,yes
+1,apiflask-pagination-pydantic,wrong type in the answer,GET /pets/{pet_id},id,yes,no
+1,apiflask-pagination-pydantic,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-pydantic,field missing in the answer,GET /pets,id,yes,yes
+1,apiflask-pydantic,wrong type in the answer,GET /pets,id,yes,yes
+1,apiflask-pydantic,required field not checked,PATCH /pets/{pet_id},name,no,no
+1,apiflask-pydantic,crash when a field is missing,POST /pets,name,yes,yes
+1,apiflask-pydantic,list of values not checked,POST /pets,category,yes,yes
+1,apiflask-pydantic,minimum not checked,PATCH /pets/{pet_id},name,no,no
+1,apiflask-pydantic,maximum not checked,PATCH /pets/{pet_id},name,no,no
+1,apiflask-pydantic,crash over the maximum,POST /pets,name,yes,yes
+1,apiflask-pydantic,maximum off by one,PATCH /pets/{pet_id},name,no,yes
+1,apiflask-pydantic,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,apiflask-pydantic,unknown id crashes,DELETE /pets/{pet_id},,yes,yes
+1,apiflask-pydantic,field missing in the answer,PATCH /pets/{pet_id},id,no,no
+1,apiflask-pydantic,wrong type in the answer,GET /pets/{pet_id},category,yes,no
+1,apiflask-pydantic,required field not checked,PATCH /pets/{pet_id},category,no,no
+1,apiflask-pydantic,crash when a field is missing,POST /pets,category,yes,yes
+1,apiflask-pydantic,list of values not checked,PATCH /pets/{pet_id},category,no,no
+1,apiflask-pydantic,minimum not checked,POST /pets,name,yes,yes
+1,apiflask-pydantic,maximum not checked,POST /pets,name,yes,yes
+1,apiflask-pydantic,crash over the maximum,PATCH /pets/{pet_id},name,no,no
+1,apiflask-pydantic,maximum off by one,POST /pets,name,yes,yes
+1,apiflask-pydantic,unknown id answers 200,DELETE /pets/{pet_id},,no,yes
+1,apiflask-pydantic,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,blacksheep-todos,field missing in the answer,GET /api/todos,id,yes,yes
+1,blacksheep-todos,wrong type in the answer,POST /api/todos,id,yes,yes
+1,blacksheep-todos,required field not checked,POST /api/todos,title,yes,yes
+1,blacksheep-todos,crash when a field is missing,POST /api/todos,title,yes,yes
+1,blacksheep-todos,unknown id answers 200,GET /api/todos/{todo_id},,yes,no
+1,blacksheep-todos,field missing in the answer,GET /api/todos,description,yes,yes
+1,blacksheep-todos,wrong type in the answer,GET /api/todos/{todo_id},title,yes,yes
+1,blacksheep-todos,required field not checked,POST /api/todos,description,yes,yes
+1,blacksheep-todos,crash when a field is missing,POST /api/todos,description,yes,yes
+1,blacksheep-todos,unknown id crashes,GET /api/todos/{todo_id},,yes,no
+1,connexion-apikey,no login check,GET /secret,,yes,yes
+1,connexion-basicauth,no login check,GET /secret,,yes,yes
+1,connexion-jwt,no login check,GET /secret,,yes,yes
+1,connexion-methodresolver,type not checked,GET /pets,limit,yes,no
+1,connexion-methodresolver,field missing in the answer,GET /pets/{petId},name,yes,no
+1,connexion-methodresolver,wrong type in the answer,POST /pets,name,yes,yes
+1,connexion-methodresolver,required field not checked,PUT /pets/{petId},name,yes,no
+1,connexion-methodresolver,crash when a field is missing,POST /pets,name,yes,yes
+1,connexion-methodresolver,field missing in the answer,POST /pets,name,yes,yes
+1,connexion-methodresolver,wrong type in the answer,GET /pets,name,yes,no
+1,connexion-methodresolver,required field not checked,POST /pets,name,yes,no
+1,connexion-methodresolver,crash when a field is missing,PUT /pets/{petId},name,yes,no
+1,connexion-restyresolver,type not checked,GET /pets,limit,yes,no
+1,connexion-restyresolver,field missing in the answer,GET /pets,name,yes,yes
+1,connexion-restyresolver,wrong type in the answer,GET /pets/{petId},name,no,no
+1,connexion-restyresolver,required field not checked,POST /pets,name,yes,yes
+1,connexion-restyresolver,crash when a field is missing,POST /pets,name,yes,yes
+1,connexion-restyresolver,type not checked,PUT /pets,id,yes,no
+1,connexion-restyresolver,field missing in the answer,GET /pets/{petId},name,no,no
+1,connexion-restyresolver,wrong type in the answer,GET /pets,name,yes,yes
+1,connexion-restyresolver,required field not checked,PUT /pets,id,yes,no
+1,connexion-restyresolver,crash when a field is missing,PUT /pets,id,yes,no
+1,connexion-sqlalchemy,minimum not checked,GET /pets,limit,yes,no
+1,connexion-sqlalchemy,type not checked,GET /pets,limit,yes,no
+1,connexion-sqlalchemy,field missing in the answer,GET /pets/{pet_id},name,no,no
+1,connexion-sqlalchemy,wrong type in the answer,GET /pets/{pet_id},name,yes,no
+1,connexion-sqlalchemy,unknown id answers 200,DELETE /pets/{pet_id},,yes,yes
+1,connexion-sqlalchemy,unknown id crashes,DELETE /pets/{pet_id},,yes,yes
+1,connexion-sqlalchemy,crash over the maximum,PUT /pets/{pet_id},name,yes,no
+1,connexion-sqlalchemy,required field not checked,PUT /pets/{pet_id},animal_type,yes,no
+1,connexion-sqlalchemy,crash when a field is missing,PUT /pets/{pet_id},animal_type,yes,no
+1,connexion-sqlalchemy,minimum not checked,PUT /pets/{pet_id},animal_type,yes,no
+1,connexion-sqlalchemy,field missing in the answer,GET /pets,animal_type,yes,no
+1,connexion-sqlalchemy,wrong type in the answer,GET /pets,animal_type,yes,no
+1,connexion-sqlalchemy,unknown id answers 200,GET /pets/{pet_id},,yes,yes
+1,connexion-sqlalchemy,unknown id crashes,GET /pets/{pet_id},,yes,yes
+1,connexion-sqlalchemy,maximum not checked,PUT /pets/{pet_id},name,yes,no
+1,connexion-sqlalchemy,maximum off by one,PUT /pets/{pet_id},name,yes,no
+1,connexion-sqlalchemy,required field not checked,PUT /pets/{pet_id},name,yes,no
+1,connexion-sqlalchemy,crash when a field is missing,PUT /pets/{pet_id},name,yes,no
+1,fo3-api_blueprint_demo,no login check,POST /api/book,,no,no
+1,fo3-api_blueprint_demo,minimum not checked,POST /api/book,age,yes,no
+1,fo3-api_blueprint_demo,maximum not checked,PUT /api/book/{id},author,no,no
+1,fo3-api_blueprint_demo,crash over the maximum,PUT /api/book/{id},age,no,no
+1,fo3-api_blueprint_demo,maximum off by one,PUT /api/book/{id},age,no,no
+1,fo3-api_blueprint_demo,type not checked,POST /api/book,age,yes,no
+1,fo3-api_blueprint_demo,no login check,PUT /api/book/{id},,no,no
+1,fo3-api_blueprint_demo,minimum not checked,POST /api/book,author,yes,yes
+1,fo3-api_blueprint_demo,maximum not checked,POST /api/book,age,no,no
+1,fo3-api_blueprint_demo,crash over the maximum,POST /api/book,age,yes,no
+1,fo3-api_blueprint_demo,maximum off by one,POST /api/book,age,yes,no
+1,fo3-api_blueprint_demo,type not checked,PUT /api/book/{id},age,no,no
+1,fo3-api_view_demo,no login check,GET /api/v1/book,,no,no
+1,fo3-api_view_demo,type not checked,GET /api/v1/book,age,yes,no
+1,fo3-api_view_demo,minimum not checked,POST /api/v1/book,age,yes,no
+1,fo3-api_view_demo,maximum not checked,POST /api/v1/book,age,yes,no
+1,fo3-api_view_demo,crash over the maximum,POST /api/v1/book,author,yes,yes
+1,fo3-api_view_demo,maximum off by one,POST /api/v1/book,author,yes,yes
+1,fo3-api_view_demo,required field not checked,POST /api/v1/book,age,yes,yes
+1,fo3-api_view_demo,no login check,GET /api/v1/book/{id},,no,no
+1,fo3-api_view_demo,type not checked,POST /api/v1/book,age,yes,no
+1,fo3-api_view_demo,minimum not checked,POST /api/v1/book,author,yes,yes
+1,fo3-api_view_demo,maximum not checked,POST /api/v1/book,author,yes,yes
+1,fo3-api_view_demo,crash over the maximum,POST /api/v1/book,age,yes,no
+1,fo3-api_view_demo,maximum off by one,POST /api/v1/book,age,yes,no
+1,fo3-api_view_demo,crash when a field is missing,POST /api/v1/book,age,yes,yes
+1,fo3-async_demo,type not checked,GET /api/v1/book,age,yes,no
+1,fo3-async_demo,minimum not checked,POST /api/v1/book,age,yes,no
+1,fo3-async_demo,maximum not checked,POST /api/v1/book,author,yes,yes
+1,fo3-async_demo,crash over the maximum,POST /api/v1/book,age,yes,no
+1,fo3-async_demo,maximum off by one,POST /api/v1/book,author,yes,yes
+1,fo3-async_demo,required field not checked,POST /open/api,q,yes,yes
+1,fo3-async_demo,crash when a field is missing,GET /open/api,q,yes,yes
+1,fo3-async_demo,type not checked,POST /api/v1/book,age,yes,no
+1,fo3-async_demo,minimum not checked,POST /api/v1/book,author,yes,yes
+1,fo3-async_demo,maximum not checked,POST /api/v1/book,age,yes,no
+1,fo3-async_demo,crash over the maximum,POST /api/v1/book,author,yes,yes
+1,fo3-async_demo,maximum off by one,POST /api/v1/book,age,yes,no
+1,fo3-async_demo,required field not checked,POST /api/v1/book,age,yes,yes
+1,fo3-async_demo,crash when a field is missing,POST /open/api,q,yes,yes
+1,fo3-request_body_demo,required field not checked,POST /json,age,yes,no
+1,fo3-request_body_demo,crash when a field is missing,POST /json,age,yes,no
+1,fo3-request_body_demo,type not checked,POST /json,age,yes,no
+1,fo3-request_body_demo,required field not checked,POST /json,name,yes,no
+1,fo3-request_body_demo,crash when a field is missing,POST /json,name,yes,no
+1,fo3-response_demo,field missing in the answer,GET /hello/{name},message,yes,no
+1,fo3-response_demo,wrong type in the answer,GET /hello/{name},message,yes,no
+1,fo3-rest_demo,type not checked,GET /book,age,yes,no
+1,fo3-rest_demo,minimum not checked,POST /book,age,yes,no
+1,fo3-rest_demo,maximum not checked,PUT /book/{id},age,yes,no
+1,fo3-rest_demo,crash over the maximum,POST /book,author,yes,yes
+1,fo3-rest_demo,maximum off by one,PUT /book/{id},author,yes,yes
+1,fo3-rest_demo,required field not checked,PUT /book/{id},age,yes,yes
+1,fo3-rest_demo,crash when a field is missing,PUT /book/{id},age,yes,yes
+1,fo3-rest_demo,field missing in the answer,GET /book/{id},data,yes,yes
+1,fo3-rest_demo,no login check,GET /book/{id},,no,no
+1,fo3-rest_demo,unknown id answers 200,GET /book/{id},,no,no
+1,fo3-rest_demo,unknown id crashes,GET /book/{id},,no,no
+1,fo3-rest_demo,type not checked,PUT /book/{id},age,yes,no
+1,fo3-rest_demo,minimum not checked,PUT /book/{id},age,yes,no
+1,fo3-rest_demo,maximum not checked,PUT /book/{id},author,yes,yes
+1,fo3-rest_demo,crash over the maximum,PUT /book/{id},author,yes,yes
+1,fo3-rest_demo,maximum off by one,POST /book,author,yes,yes
+1,fo3-rest_demo,required field not checked,POST /book,age,yes,yes
+1,fo3-rest_demo,crash when a field is missing,POST /book,age,yes,yes
+1,fo3-rest_demo,field missing in the answer,POST /book,data,no,no
+1,fo3-rest_demo,unknown id answers 200,PUT /book/{id},,no,no
+1,fo3-rest_demo,unknown id crashes,PUT /book/{id},,no,no
+1,fo3-simple_demo,required field not checked,GET /book,age,yes,no
+1,fo3-simple_demo,crash when a field is missing,GET /book,age,yes,yes
+1,fo3-simple_demo,type not checked,GET /book,age,yes,no
+1,fo3-simple_demo,required field not checked,GET /book,author,yes,no
+1,fo3-simple_demo,crash when a field is missing,GET /book,author,yes,yes
+1,fullstack-template,field missing in the answer,POST /api/v1/login/access-token,access_token,no,no
+1,fullstack-template,wrong type in the answer,POST /api/v1/reset-password/,message,no,no
+1,fullstack-template,no login check,POST /api/v1/login/test-token,,yes,yes
+1,fullstack-template,required field not checked,POST /api/v1/private/users/,full_name,no,no
+1,fullstack-template,crash when a field is missing,POST /api/v1/private/users/,password,yes,yes
+1,fullstack-template,minimum not checked,POST /api/v1/users/,password,no,no
+1,fullstack-template,maximum not checked,PUT /api/v1/items/{id},description,yes,no
+1,fullstack-template,crash over the maximum,POST /api/v1/reset-password/,new_password,no,yes
+1,fullstack-template,maximum off by one,PATCH /api/v1/users/me,email,no,no
+1,fullstack-template,type not checked,GET /api/v1/users/,limit,no,no
+1,fullstack-template,field missing in the answer,POST /api/v1/items/,owner_id,yes,yes
+1,fullstack-template,wrong type in the answer,POST /api/v1/items/,title,yes,yes
+1,fullstack-template,no login check,DELETE /api/v1/items/{id},,yes,no
+1,fullstack-template,required field not checked,POST /api/v1/users/,email,no,no
+1,fullstack-template,crash when a field is missing,POST /api/v1/utils/test-email/,email_to,yes,yes
+1,fullstack-template,minimum not checked,POST /api/v1/items/,title,yes,yes
+1,fullstack-template,maximum not checked,POST /api/v1/users/signup,full_name,no,no
+1,fullstack-template,crash over the maximum,PATCH /api/v1/users/me,full_name,yes,yes
+1,fullstack-template,maximum off by one,POST /api/v1/reset-password/,new_password,no,no
+1,fullstack-template,type not checked,GET /api/v1/items/,skip,yes,no
+1,litestar-todo_app.create.dataclass,required field not checked,POST /,title,yes,yes
+1,litestar-todo_app.create.dataclass,crash when a field is missing,POST /,title,yes,yes
+1,litestar-todo_app.create.dataclass,type not checked,POST /,done,yes,yes
+1,litestar-todo_app.create.dataclass,field missing in the answer,POST /,title,yes,yes
+1,litestar-todo_app.create.dataclass,wrong type in the answer,POST /,title,yes,yes
+1,litestar-todo_app.create.dataclass,required field not checked,POST /,done,yes,yes
+1,litestar-todo_app.create.dataclass,crash when a field is missing,POST /,done,yes,yes
+1,litestar-todo_app.create.dataclass,field missing in the answer,POST /,done,yes,yes
+1,litestar-todo_app.create.dataclass,wrong type in the answer,POST /,done,yes,yes
+1,litestar-todo_app.full_app,type not checked,GET /,done,yes,no
+1,litestar-todo_app.full_app,field missing in the answer,GET /,done,yes,yes
+1,litestar-todo_app.full_app,wrong type in the answer,POST /,title,yes,yes
+1,litestar-todo_app.full_app,required field not checked,PUT /{item_title},done,no,no
+1,litestar-todo_app.full_app,crash when a field is missing,POST /,done,yes,yes
+1,litestar-todo_app.full_app,type not checked,PUT /{item_title},done,no,no
+1,litestar-todo_app.full_app,field missing in the answer,POST /,done,yes,yes
+1,litestar-todo_app.full_app,wrong type in the answer,PUT /{item_title},title,no,no
+1,litestar-todo_app.full_app,required field not checked,POST /,done,yes,yes
+1,litestar-todo_app.full_app,crash when a field is missing,PUT /{item_title},done,no,no
+1,litestar-todo_app.get_list.dataclass,field missing in the answer,GET /,done,yes,yes
+1,litestar-todo_app.get_list.dataclass,wrong type in the answer,GET /,done,yes,yes
+1,litestar-todo_app.get_list.dataclass,field missing in the answer,GET /,title,yes,yes
+1,litestar-todo_app.get_list.dataclass,wrong type in the answer,GET /,title,yes,yes
+1,litestar-todo_app.get_list.query_param_validate,required field not checked,GET /,done,yes,no
+1,litestar-todo_app.get_list.query_param_validate,type not checked,GET /,done,yes,no
+1,litestar-todo_app.get_list.query_param_validate,field missing in the answer,GET /,title,yes,no
+1,litestar-todo_app.get_list.query_param_validate,wrong type in the answer,GET /,title,yes,no
+1,litestar-todo_app.get_list.query_param_validate,crash when a field is missing,GET /,done,yes,yes
+1,litestar-todo_app.get_list.query_param_validate,field missing in the answer,GET /,done,yes,no
+1,litestar-todo_app.get_list.query_param_validate,wrong type in the answer,GET /,done,yes,no
+1,nest-cats,no login check,POST /cats,,no,no
+1,nest-cats,required field not checked,POST /cats,name,yes,yes
+1,nest-cats,crash when a field is missing,POST /cats,name,yes,yes
+1,nest-cats,type not checked,POST /cats,age,yes,yes
+1,nest-cats,field missing in the answer,GET /cats/{id},name,no,no
+1,nest-cats,wrong type in the answer,GET /cats/{id},age,no,no
+1,nest-cats,no login check,GET /cats/{id},,no,no
+1,nest-cats,required field not checked,POST /cats,age,yes,yes
+1,nest-cats,crash when a field is missing,POST /cats,age,yes,yes
+1,nest-cats,field missing in the answer,GET /cats/{id},age,no,no
+1,nest-cats,wrong type in the answer,GET /cats/{id},name,no,no
+2,aiohttp-pets,type not checked,GET /pets,age,yes,no
+2,aiohttp-pets,type not checked,POST /users,admin,yes,no
+2,aiohttp-pets,field missing in the answer,GET /pets/{id},id,yes,yes
+2,aiohttp-pets,field missing in the answer,PUT /pets/{id},id,no,no
+2,aiohttp-pets,wrong type in the answer,POST /pets,owner_id,no,no
+2,aiohttp-pets,wrong type in the answer,GET /pets,id,yes,yes
+2,aiohttp-pets,no login check,DELETE /pets/{id},,yes,yes
+2,aiohttp-pets,no login check,POST /pets,,yes,yes
+2,aiohttp-pets,required field not checked,PUT /pets/{id},name,yes,yes
+2,aiohttp-pets,required field not checked,POST /users/login,username,no,yes
+2,aiohttp-pets,crash when a field is missing,POST /users/login,username,no,yes
+2,aiohttp-pets,crash when a field is missing,POST /users,admin,yes,yes
+2,aiohttp-pets,unknown id crashes,GET /pets/{id},,yes,no
+2,aiohttp-pets,type not checked,PUT /pets/{id},age,yes,yes
+2,aiohttp-pets,type not checked,POST /pets,age,yes,yes
+2,aiohttp-pets,field missing in the answer,PUT /pets/{id},age,yes,yes
+2,aiohttp-pets,field missing in the answer,GET /pets/{id},age,yes,yes
+2,aiohttp-pets,wrong type in the answer,GET /pets/{id},name,yes,yes
+2,aiohttp-pets,wrong type in the answer,POST /pets,age,no,no
+2,aiohttp-pets,no login check,PUT /pets/{id},,yes,yes
+2,aiohttp-pets,required field not checked,POST /pets,friends,yes,yes
+2,aiohttp-pets,required field not checked,POST /pets,age,yes,yes
+2,aiohttp-pets,crash when a field is missing,PUT /pets/{id},friends,yes,yes
+2,aiohttp-pets,crash when a field is missing,POST /users,username,yes,yes
+2,aiohttp-pets,unknown id answers 200,GET /pets/{id},,yes,no
+2,crud-notes,field missing in the answer,GET /notes/,title,yes,yes
+2,crud-notes,field missing in the answer,DELETE /notes/{id}/,id,yes,no
+2,crud-notes,wrong type in the answer,DELETE /notes/{id}/,title,yes,no
+2,crud-notes,wrong type in the answer,POST /notes/,id,yes,yes
+2,crud-notes,minimum not checked,PUT /notes/{id}/,title,yes,no
+2,crud-notes,minimum not checked,PUT /notes/{id}/,description,yes,no
+2,crud-notes,maximum not checked,POST /notes/,description,yes,no
+2,crud-notes,maximum not checked,PUT /notes/{id}/,description,yes,no
+2,crud-notes,crash over the maximum,PUT /notes/{id}/,description,yes,no
+2,crud-notes,crash over the maximum,PUT /notes/{id}/,title,yes,no
+2,crud-notes,maximum off by one,POST /notes/,title,yes,yes
+2,crud-notes,maximum off by one,PUT /notes/{id}/,title,yes,no
+2,crud-notes,required field not checked,POST /notes/,description,yes,yes
+2,crud-notes,required field not checked,POST /notes/,title,yes,yes
+2,crud-notes,crash when a field is missing,PUT /notes/{id}/,description,yes,no
+2,crud-notes,crash when a field is missing,PUT /notes/{id}/,title,yes,no
+2,crud-notes,field missing in the answer,DELETE /notes/{id}/,title,yes,no
+2,crud-notes,field missing in the answer,PUT /notes/{id}/,title,yes,no
+2,crud-notes,wrong type in the answer,DELETE /notes/{id}/,id,yes,no
+2,crud-notes,wrong type in the answer,POST /notes/,title,yes,yes
+2,crud-notes,minimum not checked,POST /notes/,title,yes,no
+2,crud-notes,minimum not checked,POST /notes/,description,yes,no
+2,crud-notes,maximum not checked,POST /notes/,title,yes,no
+2,crud-notes,maximum not checked,PUT /notes/{id}/,title,yes,no
+2,crud-notes,crash over the maximum,POST /notes/,title,yes,yes
+2,crud-notes,crash over the maximum,POST /notes/,description,yes,yes
+2,crud-notes,maximum off by one,PUT /notes/{id}/,description,yes,no
+2,crud-notes,maximum off by one,POST /notes/,description,yes,yes
+2,crud-notes,required field not checked,PUT /notes/{id}/,description,yes,no
+2,crud-notes,required field not checked,PUT /notes/{id}/,title,yes,no
+2,crud-notes,crash when a field is missing,POST /notes/,description,yes,yes
+2,crud-notes,crash when a field is missing,POST /notes/,title,yes,yes
+2,ezapi-example,required field not checked,GET /v1/user/retrieve,id,yes,no
+2,ezapi-example,required field not checked,PATCH /v1/user/{id},birthday,no,no
+2,ezapi-example,crash when a field is missing,PATCH /v1/user/{id},birthday,no,no
+2,ezapi-example,crash when a field is missing,POST /v1/login,username,no,yes
+2,ezapi-example,field missing in the answer,POST /v1/avatar/upload,mime,no,no
+2,ezapi-example,field missing in the answer,GET /v1/user/retrieve,features,yes,no
+2,ezapi-example,wrong type in the answer,POST /v1/avatar/upload,name,no,no
+2,ezapi-example,wrong type in the answer,POST /v1/avatar/upload,size,no,no
+2,ezapi-example,unknown id answers 200,DELETE /v1/user/{id}/remove,,yes,yes
+2,ezapi-example,minimum not checked,POST /v1/login,username,no,no
+2,ezapi-example,minimum not checked,PATCH /v1/user/{id},name,no,no
+2,ezapi-example,maximum not checked,GET /v2/users/list,limit,yes,no
+2,ezapi-example,maximum off by one,GET /v2/users/list,limit,yes,no
+2,ezapi-example,type not checked,GET /v2/users/list,limit,no,no
+2,ezapi-example,required field not checked,PATCH /v1/user/{id},name,no,no
+2,ezapi-example,required field not checked,POST /v1/login,username,no,no
+2,ezapi-example,crash when a field is missing,GET /v1/avatar/send,userId,yes,yes
+2,ezapi-example,crash when a field is missing,GET /v1/user/retrieve,id,yes,yes
+2,ezapi-example,field missing in the answer,POST /v1/avatar/raw,length,no,no
+2,ezapi-example,field missing in the answer,GET /v1/user/retrieve,id,yes,no
+2,ezapi-example,wrong type in the answer,PATCH /v1/user/{id},createdAt,no,no
+2,ezapi-example,wrong type in the answer,POST /v1/login,message,no,no
+2,ezapi-example,unknown id crashes,DELETE /v1/user/{id}/remove,,yes,yes
+2,ezapi-example,minimum not checked,PATCH /v1/user/{id},key,no,no
+2,ezapi-example,minimum not checked,GET /v2/users/list,limit,yes,no
+2,ezapi-example,crash over the maximum,GET /v2/users/list,limit,yes,no
+2,ezapi-example,type not checked,GET /v2/users/list,offset,no,no
+2,realworld,required field not checked,POST /api/users/login,user,no,yes
+2,realworld,required field not checked,PUT /api/user,user,no,yes
+2,realworld,required field not checked,POST /api/articles,article,no,no
+2,realworld,required field not checked,POST /api/articles/{slug}/comments,comment,yes,no
+2,realworld,crash when a field is missing,POST /api/articles,article,yes,yes
+2,realworld,crash when a field is missing,POST /api/users/login,user,no,yes
+2,realworld,crash when a field is missing,PUT /api/articles/{slug},article,no,no
+2,realworld,crash when a field is missing,POST /api/users,user,yes,yes
+2,realworld,field missing in the answer,PUT /api/articles/{slug},article,no,no
+2,realworld,field missing in the answer,POST /api/articles/{slug}/comments,comment,yes,no
+2,realworld,field missing in the answer,POST /api/users/login,user,no,yes
+2,realworld,field missing in the answer,GET /api/articles/feed,articlesCount,yes,yes
+2,realworld,no login check,GET /api/articles/{slug},,no,no
+2,realworld,no login check,DELETE /api/articles/{slug}/favorite,,no,no
+2,realworld,no login check,PUT /api/user,,yes,yes
+2,realworld,no login check,PUT /api/articles/{slug},,no,no
+2,realworld,minimum not checked,GET /api/articles/feed,limit,yes,no
+2,realworld,minimum not checked,GET /api/articles,limit,yes,no
+2,realworld,minimum not checked,GET /api/articles/feed,offset,yes,no
+2,realworld,minimum not checked,GET /api/articles,offset,yes,no
+2,realworld,type not checked,GET /api/articles,limit,yes,no
+2,realworld,type not checked,GET /api/articles,offset,yes,no
+2,realworld,type not checked,GET /api/articles/feed,limit,yes,no
+2,realworld,type not checked,GET /api/articles/feed,offset,yes,no
+2,realworld,wrong type in the answer,GET /api/articles,articlesCount,yes,yes
+2,realworld,wrong type in the answer,GET /api/articles/feed,articlesCount,yes,yes
+2,restx-todo,field missing in the answer,GET /todos/,id,no,yes
+2,restx-todo,field missing in the answer,PUT /todos/{todo_id},task,no,no
+2,restx-todo,wrong type in the answer,POST /todos/,task,yes,no
+2,restx-todo,wrong type in the answer,GET /todos/,id,yes,yes
+2,restx-todo,unknown id answers 200,PUT /todos/{todo_id},,no,no
+2,restx-todo,unknown id answers 200,GET /todos/{todo_id},,yes,yes
+2,restx-todo,unknown id crashes,DELETE /todos/{todo_id},,no,yes
+2,restx-todo,field missing in the answer,GET /todos/{todo_id},task,no,no
+2,restx-todo,field missing in the answer,POST /todos/,task,no,no
+2,restx-todo,wrong type in the answer,GET /todos/{todo_id},task,yes,no
+2,restx-todo,wrong type in the answer,PUT /todos/{todo_id},task,yes,no
+2,restx-todo,unknown id answers 200,DELETE /todos/{todo_id},,no,yes
+2,restx-todo,unknown id crashes,PUT /todos/{todo_id},,no,no
+2,restx-todo,unknown id crashes,GET /todos/{todo_id},,yes,yes
+2,restx-todo_blueprint,field missing in the answer,GET /todos/,id,no,yes
+2,restx-todo_blueprint,field missing in the answer,PUT /todos/{todo_id},task,no,no
+2,restx-todo_blueprint,wrong type in the answer,POST /todos/,task,yes,no
+2,restx-todo_blueprint,wrong type in the answer,GET /todos/,id,yes,yes
+2,restx-todo_blueprint,unknown id answers 200,PUT /todos/{todo_id},,no,no
+2,restx-todo_blueprint,unknown id answers 200,GET /todos/{todo_id},,yes,yes
+2,restx-todo_blueprint,unknown id crashes,DELETE /todos/{todo_id},,no,yes
+2,restx-todo_blueprint,field missing in the answer,GET /todos/{todo_id},task,no,no
+2,restx-todo_blueprint,field missing in the answer,POST /todos/,task,no,no
+2,restx-todo_blueprint,wrong type in the answer,GET /todos/{todo_id},task,yes,no
+2,restx-todo_blueprint,wrong type in the answer,PUT /todos/{todo_id},task,yes,no
+2,restx-todo_blueprint,unknown id answers 200,DELETE /todos/{todo_id},,yes,yes
+2,restx-todo_blueprint,unknown id crashes,PUT /todos/{todo_id},,no,no
+2,restx-todo_blueprint,unknown id crashes,GET /todos/{todo_id},,yes,yes
+2,restx-todomvc,field missing in the answer,GET /todos/,task,no,yes
+2,restx-todomvc,field missing in the answer,PUT /todos/{id},task,no,no
+2,restx-todomvc,wrong type in the answer,POST /todos/,task,yes,yes
+2,restx-todomvc,wrong type in the answer,GET /todos/,task,yes,yes
+2,restx-todomvc,required field not checked,PUT /todos/{id},task,no,no
+2,restx-todomvc,crash when a field is missing,POST /todos/,task,yes,yes
+2,restx-todomvc,unknown id answers 200,GET /todos/{id},,yes,yes
+2,restx-todomvc,unknown id answers 200,PUT /todos/{id},,yes,yes
+2,restx-todomvc,unknown id crashes,GET /todos/{id},,yes,yes
+2,restx-todomvc,field missing in the answer,GET /todos/{id},task,no,no
+2,restx-todomvc,field missing in the answer,POST /todos/,task,no,yes
+2,restx-todomvc,wrong type in the answer,GET /todos/{id},task,yes,no
+2,restx-todomvc,wrong type in the answer,PUT /todos/{id},task,yes,no
+2,restx-todomvc,required field not checked,POST /todos/,task,no,no
+2,restx-todomvc,crash when a field is missing,PUT /todos/{id},task,yes,no
+2,restx-todomvc,unknown id answers 200,DELETE /todos/{id},,yes,yes
+2,restx-todomvc,unknown id crashes,PUT /todos/{id},,yes,yes
+2,restx-todomvc,unknown id crashes,DELETE /todos/{id},,yes,yes
+2,restx-zoo,field missing in the answer,GET /cats/,id,yes,yes
+2,restx-zoo,field missing in the answer,GET /cats/{id},name,yes,no
+2,restx-zoo,wrong type in the answer,GET /dogs/,id,yes,yes
+2,restx-zoo,wrong type in the answer,GET /cats/,name,yes,yes
+2,restx-zoo,unknown id answers 200,GET /cats/{id},,yes,yes
+2,restx-zoo,unknown id crashes,GET /cats/{id},,yes,yes
+2,restx-zoo,field missing in the answer,GET /cats/{id},id,yes,no
+2,restx-zoo,field missing in the answer,GET /dogs/,name,yes,yes
+2,restx-zoo,wrong type in the answer,GET /dogs/{id},id,yes,no
+2,restx-zoo,wrong type in the answer,GET /dogs/{id},name,yes,no
+2,restx-zoo,unknown id answers 200,GET /dogs/{id},,yes,yes
+2,restx-zoo,unknown id crashes,GET /dogs/{id},,yes,yes
+2,spectree-falcon-asgi,maximum not checked,POST /api/{source}/{target},text,no,no
+2,spectree-falcon-asgi,maximum off by one,POST /api/{source}/{target},text,no,no
+2,spectree-falcon-asgi,required field not checked,POST /api/{source}/{target},limit,no,no
+2,spectree-falcon-asgi,required field not checked,POST /api/{source}/{target},uid,no,no
+2,spectree-falcon-asgi,crash when a field is missing,POST /api/{source}/{target},vip,yes,no
+2,spectree-falcon-asgi,crash when a field is missing,POST /api/{source}/{target},uid,yes,no
+2,spectree-falcon-asgi,type not checked,POST /api/{source}/{target},limit,yes,no
+2,spectree-falcon-asgi,field missing in the answer,POST /api/{source}/{target},score,yes,no
+2,spectree-falcon-asgi,field missing in the answer,POST /api/{source}/{target},label,yes,no
+2,spectree-falcon-asgi,wrong type in the answer,POST /api/{source}/{target},score,no,no
+2,spectree-falcon-asgi,wrong type in the answer,POST /api/{source}/{target},label,yes,no
+2,spectree-falcon-asgi,crash over the maximum,POST /api/{source}/{target},text,no,no
+2,spectree-falcon-asgi,required field not checked,POST /api/{source}/{target},text,no,no
+2,spectree-falcon-asgi,required field not checked,POST /api/{source}/{target},vip,yes,no
+2,spectree-falcon-asgi,crash when a field is missing,POST /api/{source}/{target},limit,yes,no
+2,spectree-falcon-asgi,crash when a field is missing,POST /api/{source}/{target},text,no,no
+2,spectree-falcon-asgi,type not checked,POST /api/{source}/{target},vip,no,no
+2,spectree-falcon-asgi,field missing in the answer,POST /api/file_upload,type,yes,no
+2,spectree-falcon-asgi,field missing in the answer,POST /api/file_upload,filename,yes,no
+2,spectree-falcon-asgi,wrong type in the answer,POST /api/file_upload,type,yes,no
+2,spectree-falcon-asgi,wrong type in the answer,POST /api/file_upload,filename,yes,no
+2,spectree-flask,field missing in the answer,POST /api/file_upload,filename,yes,no
+2,spectree-flask,field missing in the answer,POST /api/predict/{source}/{target},score,no,no
+2,spectree-flask,wrong type in the answer,POST /api/predict/{source}/{target},score,no,no
+2,spectree-flask,wrong type in the answer,POST /api/user,label,yes,yes
+2,spectree-flask,maximum not checked,POST /api/predict/{source}/{target},text,no,no
+2,spectree-flask,maximum off by one,POST /api/predict/{source}/{target},text,no,no
+2,spectree-flask,required field not checked,POST /api/predict/{source}/{target},uid,no,no
+2,spectree-flask,required field not checked,POST /api/user,vip,yes,yes
+2,spectree-flask,crash when a field is missing,POST /api/predict/{source}/{target},vip,no,no
+2,spectree-flask,crash when a field is missing,POST /api/user,uid,yes,yes
+2,spectree-flask,type not checked,POST /api/predict/{source}/{target},vip,no,no
+2,spectree-flask,type not checked,POST /api/predict/{source}/{target},limit,no,no
+2,spectree-flask,field missing in the answer,POST /api/predict/{source}/{target},label,no,no
+2,spectree-flask,field missing in the answer,POST /api/user,score,yes,yes
+2,spectree-flask,wrong type in the answer,POST /api/file_upload,filename,yes,no
+2,spectree-flask,wrong type in the answer,POST /api/file_upload,type,yes,no
+2,spectree-flask,crash over the maximum,POST /api/predict/{source}/{target},text,no,no
+2,spectree-flask,required field not checked,POST /api/user,uid,yes,yes
+2,spectree-flask,required field not checked,POST /api/predict/{source}/{target},text,no,no
+2,spectree-flask,crash when a field is missing,POST /api/predict/{source}/{target},text,no,no
+2,spectree-flask,crash when a field is missing,POST /api/user,vip,yes,yes
+2,spectree-flask,type not checked,POST /api/user,limit,yes,yes
+2,spectree-flask,type not checked,POST /api/user,vip,yes,no
+2,spectree-quart,type not checked,POST /api/predict/{source}/{target},limit,no,no
+2,spectree-quart,type not checked,POST /api/user,vip,yes,no
+2,spectree-quart,required field not checked,POST /api/predict/{source}/{target},vip,no,no
+2,spectree-quart,required field not checked,POST /api/predict/{source}/{target},uid,no,no
+2,spectree-quart,crash when a field is missing,POST /api/predict/{source}/{target},vip,no,no
+2,spectree-quart,crash when a field is missing,POST /api/predict/{source}/{target},uid,no,no
+2,spectree-quart,field missing in the answer,POST /api/predict/{source}/{target},label,no,no
+2,spectree-quart,field missing in the answer,POST /api/user,score,yes,yes
+2,spectree-quart,wrong type in the answer,POST /api/user,label,yes,yes
+2,spectree-quart,wrong type in the answer,POST /api/user,score,yes,yes
+2,spectree-quart,type not checked,POST /api/user,limit,yes,yes
+2,spectree-quart,type not checked,POST /api/predict/{source}/{target},vip,no,no
+2,spectree-quart,required field not checked,POST /api/user,uid,yes,yes
+2,spectree-quart,required field not checked,POST /api/user,vip,yes,yes
+2,spectree-quart,crash when a field is missing,POST /api/user,uid,yes,yes
+2,spectree-quart,crash when a field is missing,POST /api/user,vip,yes,yes
+2,spectree-quart,field missing in the answer,POST /api/user,label,yes,yes
+2,spectree-quart,field missing in the answer,POST /api/predict/{source}/{target},score,no,no
+2,spectree-quart,wrong type in the answer,POST /api/predict/{source}/{target},label,no,no
+2,spectree-quart,wrong type in the answer,POST /api/predict/{source}/{target},score,no,no
+2,spectree-starlette,maximum not checked,POST /api/predict/{luck},text,yes,no
+2,spectree-starlette,maximum off by one,POST /api/predict/{luck},text,yes,no
+2,spectree-starlette,required field not checked,POST /api/predict/{luck},limit,yes,no
+2,spectree-starlette,required field not checked,POST /api/predict/{luck},uid,yes,no
+2,spectree-starlette,crash when a field is missing,POST /api/predict/{luck},vip,yes,no
+2,spectree-starlette,crash when a field is missing,POST /api/predict/{luck},uid,yes,no
+2,spectree-starlette,type not checked,POST /api/predict/{luck},limit,yes,no
+2,spectree-starlette,field missing in the answer,POST /api/predict/{luck},score,yes,no
+2,spectree-starlette,field missing in the answer,POST /api/predict/{luck},label,yes,no
+2,spectree-starlette,wrong type in the answer,POST /api/predict/{luck},score,yes,no
+2,spectree-starlette,wrong type in the answer,POST /api/predict/{luck},label,yes,no
+2,spectree-starlette,crash over the maximum,POST /api/predict/{luck},text,yes,no
+2,spectree-starlette,required field not checked,POST /api/predict/{luck},text,yes,no
+2,spectree-starlette,required field not checked,POST /api/predict/{luck},vip,yes,no
+2,spectree-starlette,crash when a field is missing,POST /api/predict/{luck},limit,yes,no
+2,spectree-starlette,crash when a field is missing,POST /api/predict/{luck},text,yes,no
+2,spectree-starlette,type not checked,POST /api/predict/{luck},vip,yes,no
+2,spectree-starlette,field missing in the answer,POST /api/file-upload,type,no,no
+2,spectree-starlette,field missing in the answer,POST /api/file-upload,filename,no,no
+2,spectree-starlette,wrong type in the answer,POST /api/file-upload,type,no,no
+2,spectree-starlette,wrong type in the answer,POST /api/file-upload,filename,no,no
+3,crudrouter-memory,type not checked,GET /potato,skip,yes,no
+3,crudrouter-memory,type not checked,POST /potato,thickness,yes,yes
+3,crudrouter-memory,field missing in the answer,PUT /potato/{item_id},thickness,yes,yes
+3,crudrouter-memory,field missing in the answer,PUT /potato/{item_id},color,yes,yes
+3,crudrouter-memory,wrong type in the answer,GET /potato/{item_id},mass,yes,yes
+3,crudrouter-memory,wrong type in the answer,POST /potato,color,yes,yes
+3,crudrouter-memory,required field not checked,PUT /potato/{item_id},color,yes,yes
+3,crudrouter-memory,required field not checked,PUT /potato/{item_id},mass,yes,yes
+3,crudrouter-memory,crash when a field is missing,POST /carrot,length,yes,yes
+3,crudrouter-memory,crash when a field is missing,PUT /potato/{item_id},color,yes,yes
+3,crudrouter-memory,unknown id answers 200,GET /carrot/{item_id},,yes,no
+3,crudrouter-memory,unknown id answers 200,PUT /potato/{item_id},,yes,no
+3,crudrouter-memory,unknown id crashes,GET /carrot/{item_id},,yes,no
+3,crudrouter-memory,unknown id crashes,DELETE /carrot/{item_id},,yes,no
+3,crudrouter-memory,type not checked,PUT /carrot/{item_id},length,yes,yes
+3,crudrouter-memory,type not checked,POST /potato,mass,yes,yes
+3,crudrouter-memory,field missing in the answer,GET /carrot/{item_id},length,yes,no
+3,crudrouter-memory,field missing in the answer,GET /potato,mass,yes,yes
+3,crudrouter-memory,wrong type in the answer,POST /carrot,id,yes,yes
+3,crudrouter-memory,wrong type in the answer,DELETE /potato,mass,no,no
+3,crudrouter-memory,required field not checked,POST /potato,mass,yes,yes
+3,crudrouter-memory,required field not checked,POST /carrot,color,yes,yes
+3,crudrouter-memory,crash when a field is missing,POST /potato,mass,yes,yes
+3,crudrouter-memory,crash when a field is missing,PUT /potato/{item_id},mass,yes,yes
+3,crudrouter-memory,unknown id answers 200,DELETE /carrot/{item_id},,yes,no
+3,crudrouter-memory,unknown id answers 200,PUT /carrot/{item_id},,yes,no
+3,crudrouter-memory,unknown id crashes,GET /potato/{item_id},,yes,no
+3,crudrouter-memory,unknown id crashes,DELETE /potato/{item_id},,yes,no
+3,ormar-items,field missing in the answer,GET /items/,name,yes,yes
+3,ormar-items,field missing in the answer,POST /items/,name,no,no
+3,ormar-items,wrong type in the answer,POST /categories/,name,yes,yes
+3,ormar-items,type not checked,DELETE /items/{item_id},id,no,no
+3,ormar-items,type not checked,POST /categories/,id,yes,no
+3,ormar-items,maximum not checked,PUT /items/{item_id},name,no,no
+3,ormar-items,maximum not checked,DELETE /items/{item_id},name,no,no
+3,ormar-items,crash over the maximum,PUT /items/{item_id},name,no,no
+3,ormar-items,crash over the maximum,POST /categories/,name,yes,yes
+3,ormar-items,maximum off by one,PUT /items/{item_id},name,no,no
+3,ormar-items,maximum off by one,POST /categories/,name,yes,yes
+3,ormar-items,required field not checked,POST /items/,name,no,no
+3,ormar-items,required field not checked,POST /categories/,name,yes,yes
+3,ormar-items,crash when a field is missing,POST /categories/,name,yes,yes
+3,ormar-items,crash when a field is missing,POST /items/,name,no,yes
+3,ormar-items,field missing in the answer,POST /categories/,name,yes,yes
+3,ormar-items,wrong type in the answer,GET /items/,name,yes,yes
+3,ormar-items,wrong type in the answer,POST /items/,name,no,no
+3,ormar-items,type not checked,POST /items/,id,no,no
+3,ormar-items,type not checked,PUT /items/{item_id},id,no,no
+3,ormar-items,maximum not checked,POST /items/,name,no,no
+3,ormar-items,maximum not checked,POST /categories/,name,yes,yes
+3,ormar-items,crash over the maximum,POST /items/,name,no,no
+3,ormar-items,crash over the maximum,DELETE /items/{item_id},name,no,no
+3,ormar-items,maximum off by one,POST /items/,name,no,yes
+3,ormar-items,maximum off by one,DELETE /items/{item_id},name,no,no
+3,ormar-items,required field not checked,PUT /items/{item_id},name,no,no
+3,ormar-items,required field not checked,DELETE /items/{item_id},name,no,no
+3,ormar-items,crash when a field is missing,DELETE /items/{item_id},name,no,no
+3,ormar-items,crash when a field is missing,PUT /items/{item_id},name,no,no
+3,pagination-users,required field not checked,POST /users,name,no,no
+3,pagination-users,crash when a field is missing,POST /users,name,no,yes
+3,pagination-users,field missing in the answer,GET /users/default,total,yes,yes
+3,pagination-users,field missing in the answer,GET /users/limit-offset,limit,yes,yes
+3,pagination-users,wrong type in the answer,GET /users/limit-offset,offset,yes,yes
+3,pagination-users,wrong type in the answer,POST /users,email,no,no
+3,pagination-users,minimum not checked,GET /users/default,size,yes,no
+3,pagination-users,minimum not checked,GET /users/limit-offset,limit,yes,no
+3,pagination-users,maximum not checked,GET /users/default,size,yes,no
+3,pagination-users,crash over the maximum,GET /users/limit-offset,limit,yes,no
+3,pagination-users,maximum off by one,GET /users/limit-offset,limit,yes,no
+3,pagination-users,type not checked,GET /users/limit-offset,offset,yes,no
+3,pagination-users,type not checked,GET /users/default,size,yes,no
+3,pagination-users,required field not checked,POST /users,email,no,no
+3,pagination-users,crash when a field is missing,POST /users,email,no,yes
+3,pagination-users,field missing in the answer,GET /users/default,size,yes,yes
+3,pagination-users,field missing in the answer,POST /users,email,no,no
+3,pagination-users,wrong type in the answer,GET /users/limit-offset,total,yes,yes
+3,pagination-users,wrong type in the answer,GET /users/default,page,yes,yes
+3,pagination-users,minimum not checked,GET /users/default,page,yes,no
+3,pagination-users,minimum not checked,GET /users/limit-offset,offset,yes,no
+3,pagination-users,maximum not checked,GET /users/limit-offset,limit,yes,no
+3,pagination-users,crash over the maximum,GET /users/default,size,yes,no
+3,pagination-users,maximum off by one,GET /users/default,size,yes,no
+3,pagination-users,type not checked,GET /users/limit-offset,limit,yes,no
+3,pagination-users,type not checked,GET /users/default,page,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,type not checked,GET /heroes/,offset,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,type not checked,GET /heroes/,limit,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,crash over the maximum,GET /heroes/,limit,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,field missing in the answer,GET /heroes/{hero_id},name,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,field missing in the answer,POST /heroes/,name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,wrong type in the answer,POST /heroes/,id,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,wrong type in the answer,GET /heroes/,secret_name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,required field not checked,POST /heroes/,name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,crash when a field is missing,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,type not checked,POST /heroes/,age,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,maximum not checked,GET /heroes/,limit,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,maximum off by one,GET /heroes/,limit,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,field missing in the answer,GET /heroes/{hero_id},id,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,field missing in the answer,GET /heroes/,name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,wrong type in the answer,POST /heroes/,name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,wrong type in the answer,GET /heroes/{hero_id},secret_name,yes,no
+3,sqlmodel-limit_and_offset.tutorial001,required field not checked,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-limit_and_offset.tutorial001,crash when a field is missing,POST /heroes/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,type not checked,GET /heroes/,offset,yes,no
+3,sqlmodel-relationships.tutorial001,type not checked,POST /heroes/,team_id,yes,no
+3,sqlmodel-relationships.tutorial001,maximum not checked,GET /heroes/,limit,yes,no
+3,sqlmodel-relationships.tutorial001,crash over the maximum,GET /teams/,limit,yes,no
+3,sqlmodel-relationships.tutorial001,maximum off by one,GET /teams/,limit,yes,no
+3,sqlmodel-relationships.tutorial001,field missing in the answer,GET /teams/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,field missing in the answer,POST /heroes/,id,yes,yes
+3,sqlmodel-relationships.tutorial001,wrong type in the answer,GET /heroes/,id,yes,yes
+3,sqlmodel-relationships.tutorial001,wrong type in the answer,GET /teams/,id,yes,yes
+3,sqlmodel-relationships.tutorial001,required field not checked,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-relationships.tutorial001,required field not checked,POST /teams/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,crash when a field is missing,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-relationships.tutorial001,crash when a field is missing,POST /teams/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,type not checked,POST /heroes/,age,yes,no
+3,sqlmodel-relationships.tutorial001,type not checked,PATCH /heroes/{hero_id},team_id,yes,no
+3,sqlmodel-relationships.tutorial001,maximum not checked,GET /teams/,limit,yes,no
+3,sqlmodel-relationships.tutorial001,crash over the maximum,GET /heroes/,limit,yes,no
+3,sqlmodel-relationships.tutorial001,maximum off by one,GET /heroes/,limit,yes,no
+3,sqlmodel-relationships.tutorial001,field missing in the answer,GET /teams/,id,yes,yes
+3,sqlmodel-relationships.tutorial001,field missing in the answer,POST /heroes/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,wrong type in the answer,PATCH /teams/{team_id},name,yes,no
+3,sqlmodel-relationships.tutorial001,wrong type in the answer,POST /teams/,id,yes,yes
+3,sqlmodel-relationships.tutorial001,required field not checked,POST /heroes/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,required field not checked,POST /teams/,headquarters,yes,yes
+3,sqlmodel-relationships.tutorial001,crash when a field is missing,POST /heroes/,name,yes,yes
+3,sqlmodel-relationships.tutorial001,crash when a field is missing,POST /teams/,headquarters,yes,yes
+3,sqlmodel-teams.tutorial001,type not checked,GET /heroes/,offset,yes,no
+3,sqlmodel-teams.tutorial001,type not checked,POST /heroes/,team_id,yes,no
+3,sqlmodel-teams.tutorial001,maximum not checked,GET /teams/,limit,yes,no
+3,sqlmodel-teams.tutorial001,crash over the maximum,GET /heroes/,limit,yes,no
+3,sqlmodel-teams.tutorial001,maximum off by one,GET /heroes/,limit,yes,no
+3,sqlmodel-teams.tutorial001,field missing in the answer,GET /teams/,headquarters,yes,yes
+3,sqlmodel-teams.tutorial001,field missing in the answer,GET /heroes/{hero_id},name,yes,no
+3,sqlmodel-teams.tutorial001,wrong type in the answer,POST /heroes/,name,yes,yes
+3,sqlmodel-teams.tutorial001,wrong type in the answer,POST /teams/,name,yes,yes
+3,sqlmodel-teams.tutorial001,required field not checked,POST /teams/,name,yes,yes
+3,sqlmodel-teams.tutorial001,required field not checked,POST /teams/,headquarters,yes,yes
+3,sqlmodel-teams.tutorial001,crash when a field is missing,POST /teams/,name,yes,yes
+3,sqlmodel-teams.tutorial001,crash when a field is missing,POST /teams/,headquarters,yes,yes
+3,sqlmodel-teams.tutorial001,type not checked,POST /heroes/,age,yes,no
+3,sqlmodel-teams.tutorial001,type not checked,PATCH /heroes/{hero_id},team_id,yes,no
+3,sqlmodel-teams.tutorial001,maximum not checked,GET /heroes/,limit,yes,no
+3,sqlmodel-teams.tutorial001,crash over the maximum,GET /teams/,limit,yes,no
+3,sqlmodel-teams.tutorial001,maximum off by one,GET /teams/,limit,yes,no
+3,sqlmodel-teams.tutorial001,field missing in the answer,POST /teams/,name,yes,yes
+3,sqlmodel-teams.tutorial001,field missing in the answer,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-teams.tutorial001,wrong type in the answer,PATCH /teams/{team_id},headquarters,yes,no
+3,sqlmodel-teams.tutorial001,wrong type in the answer,GET /teams/{team_id},name,yes,no
+3,sqlmodel-teams.tutorial001,required field not checked,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-teams.tutorial001,required field not checked,POST /heroes/,name,yes,yes
+3,sqlmodel-teams.tutorial001,crash when a field is missing,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-teams.tutorial001,crash when a field is missing,POST /heroes/,name,yes,yes
+3,sqlmodel-update.tutorial002,type not checked,GET /heroes/,offset,yes,no
+3,sqlmodel-update.tutorial002,type not checked,PATCH /heroes/{hero_id},age,yes,no
+3,sqlmodel-update.tutorial002,maximum not checked,GET /heroes/,limit,yes,no
+3,sqlmodel-update.tutorial002,maximum off by one,GET /heroes/,limit,yes,no
+3,sqlmodel-update.tutorial002,field missing in the answer,PATCH /heroes/{hero_id},id,yes,no
+3,sqlmodel-update.tutorial002,field missing in the answer,GET /heroes/{hero_id},secret_name,yes,no
+3,sqlmodel-update.tutorial002,wrong type in the answer,PATCH /heroes/{hero_id},secret_name,yes,no
+3,sqlmodel-update.tutorial002,wrong type in the answer,GET /heroes/{hero_id},secret_name,yes,no
+3,sqlmodel-update.tutorial002,required field not checked,POST /heroes/,password,yes,yes
+3,sqlmodel-update.tutorial002,crash when a field is missing,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-update.tutorial002,crash when a field is missing,POST /heroes/,password,yes,yes
+3,sqlmodel-update.tutorial002,type not checked,POST /heroes/,age,yes,no
+3,sqlmodel-update.tutorial002,type not checked,GET /heroes/,limit,yes,no
+3,sqlmodel-update.tutorial002,crash over the maximum,GET /heroes/,limit,yes,no
+3,sqlmodel-update.tutorial002,field missing in the answer,POST /heroes/,id,yes,yes
+3,sqlmodel-update.tutorial002,field missing in the answer,PATCH /heroes/{hero_id},name,yes,no
+3,sqlmodel-update.tutorial002,wrong type in the answer,GET /heroes/{hero_id},id,yes,no
+3,sqlmodel-update.tutorial002,wrong type in the answer,GET /heroes/,secret_name,yes,yes
+3,sqlmodel-update.tutorial002,required field not checked,POST /heroes/,secret_name,yes,yes
+3,sqlmodel-update.tutorial002,required field not checked,POST /heroes/,name,yes,yes
+3,sqlmodel-update.tutorial002,crash when a field is missing,POST /heroes/,name,yes,yes
+3,tortoise-users,field missing in the answer,GET /users,id,yes,no
+3,tortoise-users,field missing in the answer,DELETE /user/{user_id},message,no,no
+3,tortoise-users,wrong type in the answer,GET /user/{user_id},created_at,no,no
+3,tortoise-users,wrong type in the answer,GET /users,modified_at,yes,no
+3,tortoise-users,maximum not checked,PUT /user/{user_id},category,no,no
+3,tortoise-users,maximum not checked,PUT /user/{user_id},family_name,no,no
+3,tortoise-users,crash over the maximum,POST /users,username,yes,no
+3,tortoise-users,crash over the maximum,POST /users,category,yes,no
+3,tortoise-users,maximum off by one,POST /users,category,yes,no
+3,tortoise-users,maximum off by one,PUT /user/{user_id},username,no,no
+3,tortoise-users,required field not checked,POST /users,username,no,no
+3,tortoise-users,crash when a field is missing,POST /users,username,yes,no
+3,tortoise-users,field missing in the answer,PUT /user/{user_id},id,no,no
+3,tortoise-users,field missing in the answer,PUT /user/{user_id},created_at,no,no
+3,tortoise-users,wrong type in the answer,PUT /user/{user_id},id,no,no
+3,tortoise-users,wrong type in the answer,GET /users,username,yes,no
+3,tortoise-users,maximum not checked,PUT /user/{user_id},username,no,no
+3,tortoise-users,maximum not checked,POST /users,name,yes,no
+3,tortoise-users,crash over the maximum,PUT /user/{user_id},name,no,no
+3,tortoise-users,crash over the maximum,POST /users,family_name,yes,no
+3,tortoise-users,maximum off by one,PUT /user/{user_id},family_name,no,no
+3,tortoise-users,maximum off by one,PUT /user/{user_id},name,no,no
+3,tortoise-users,required field not checked,PUT /user/{user_id},username,no,no
+3,tortoise-users,crash when a field is missing,PUT /user/{user_id},username,no,no
