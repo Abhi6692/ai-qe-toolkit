@@ -14,7 +14,7 @@ Half of the answers were used to build the checks. The other half was set aside 
 | **Numbers:** fails a clean answer by mistake ([RAGTruth](https://github.com/ParticleMedia/RAGTruth)) | **23 of 1,230 (2%)** | 409 (33%) |
 | Names the invented figure | 119 of 224 (53%) | 158 (71%) |
 
-**Read the last two rows together.** The older tool catches more invented numbers because it fails a third of everything, for example when the source says 9:00 and the bot says 9 AM. On these answers, its number reports were right 28% of the time, and this tool's 84%. On plain text (summaries and questions) both catch about the same, 48 and 49 of 81. The difference is in business data with opening hours.
+**Read the last two rows together.** The older tool catches more invented numbers because it fails a third of everything, for example when the source says 17:00 and the bot says 5 PM. On these answers, its number reports were right 28% of the time, and this tool's 84%. On plain text (summaries and questions) both catch about the same, 48 and 49 of 81. The difference is in business data with opening hours.
 
 On another 34 of the 1,230 clean answers (3%), this tool says "not checked" and asks someone to look.
 
