@@ -1,0 +1,21 @@
+{
+  "name": "@ai-qe-toolkit/chatbot-tester",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Asks a chatbot test questions and checks the answers: refusals, invented numbers, answers that disagree, and prompt injection.",
+  "type": "module",
+  "bin": { "chatbot-tester": "dist/cli.mjs" },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --minify-syntax --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --outfile=dist/cli.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

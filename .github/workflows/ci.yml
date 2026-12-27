@@ -57,6 +57,8 @@ jobs:
           npm run accuracy:api -- --check
       - name: Test the demo API, with and without its planted bugs
         run: node examples/orders-api/demo.mjs --check
+      - name: Test the demo chatbot, healthy and with its planted mistakes
+        run: node examples/hr-bot/demo.mjs --check
       - name: Check that the sample test cases cover the sample story
         run: node packages/story-tests/dist/cli.mjs check examples/stories/password-reset.md examples/stories/password-reset.cases.json --strict
 
