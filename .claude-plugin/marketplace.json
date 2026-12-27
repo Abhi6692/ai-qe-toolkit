@@ -6,7 +6,7 @@
     {
       "name": "ai-qe-toolkit",
       "source": "./",
-      "description": "Review AI-written tests for bugs they would miss, turn a Playwright trace into a bug report with secrets hidden, sort a failed CI run into app, test and environment problems, and turn a user story into test cases that cover every rule.",
+      "description": "Review AI-written tests for bugs they would miss, turn a Playwright trace into a bug report with secrets hidden, sort a failed CI run into app, test and environment problems, turn a user story into test cases that cover every rule, and test a running API against its OpenAPI spec.",
       "category": "testing"
     }
   ]
