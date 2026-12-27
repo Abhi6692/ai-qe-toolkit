@@ -1,6 +1,6 @@
 {
   "name": "ai-qe-toolkit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "AI-assisted testing tools for quality engineers, as one Claude Code plugin. Every tool also runs from the command line.",
   "type": "module",
@@ -9,17 +9,19 @@
     "examples/*"
   ],
   "scripts": {
-    "build": "npm run build -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage -w packages/story-tests",
-    "typecheck": "npm run typecheck -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage -w packages/story-tests",
-    "test": "npm test -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage -w packages/story-tests",
+    "build": "npm run build -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage -w packages/story-tests -w packages/api-tester",
+    "typecheck": "npm run typecheck -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage -w packages/story-tests -w packages/api-tester",
+    "test": "npm test -w packages/test-reviewer -w packages/bug-writer -w packages/ci-triage -w packages/story-tests -w packages/api-tester",
     "demo": "node packages/test-reviewer/dist/cli.mjs examples/shop/tests/ai-written --fail-on none",
     "demo:mutation": "npm run mutation -w examples/shop",
     "demo:tests": "npm test -w examples/shop",
     "demo:bugs": "npm run demo -w examples/shop-e2e",
     "demo:triage": "node packages/ci-triage/dist/cli.mjs examples/ci-report/report.xml --diff examples/ci-report/change.diff",
     "demo:story": "node packages/story-tests/dist/cli.mjs check examples/stories/password-reset.md examples/stories/password-reset.older-tool.csv",
+    "demo:api": "npm run demo -w examples/orders-api",
     "accuracy": "node packages/ci-triage/accuracy/score.mjs",
-    "accuracy:limits": "node packages/story-tests/accuracy/score.mjs"
+    "accuracy:limits": "node packages/story-tests/accuracy/score.mjs",
+    "accuracy:api": "node packages/api-tester/accuracy/score.mjs"
   },
   "author": "Abhishek Sarkar",
   "license": "MIT",
